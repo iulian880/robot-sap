@@ -3,7 +3,7 @@
 >
 > Development of the legacy Excel/VBA **Robot SAP** workbook has been terminated due to migration to a standalone Windows WPF / `.NET 10` application.
 >
-> **Active development continues under the new bot: [Sapilot (`iulian880/sapilot`)](https://github.com/iulian880/sapilot)** — see the [latest Sapilot release](https://github.com/iulian880/sapilot/releases/latest).
+> **Active development continues under [Sapilot (v2.4.1 — private enterprise repo)](https://github.com/iulian880#sapilot-v241--standalone-windows-sap-gui-servicenow--billing-automation-engine)** — view the [Sapilot architecture & screenshots on my GitHub profile](https://github.com/iulian880#sapilot-v241--standalone-windows-sap-gui-servicenow--billing-automation-engine).
 
 <div align="center">
 
@@ -231,7 +231,7 @@ A single command (`tools/verifica.sh`) executes the complete verification pipeli
 
 | Metric | Value |
 |---|---|
-| **Current workbook** | Robot SAP v4.12 (legacy VBA — superseded by [Sapilot](https://github.com/iulian880/sapilot/releases/latest)) |
+| **Current workbook** | Robot SAP v4.12 (legacy VBA — superseded by [Sapilot](https://github.com/iulian880#sapilot-v241--standalone-windows-sap-gui-servicenow--billing-automation-engine), private enterprise repo) |
 | **VBA Application Code** | 47 modules (`.bas` / `.cls`) |
 | **Python & JS Tooling / Tests** | ~7,600 lines across build pipeline, linter & 25 test suites |
 | **Supported ERP Profiles** | 4 production workflows shipped + unlimited recorded workflows |
