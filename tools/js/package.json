@@ -1,0 +1,8 @@
+{
+  "name": "robot-sap-teste-js",
+  "private": true,
+  "description": "Teste pentru scripturile JavaScript din VBA (BrowserLogica.bas): sintaxa si o pagina ServiceNow simulata. O data: cd tools/js && npm ci",
+  "devDependencies": {
+    "jsdom": "26.1.0"
+  }
+}

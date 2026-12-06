@@ -1,0 +1,12 @@
+backups/
+.venv/
+*.zip
+.DS_Store
+*.textClipping
+~$*
+__pycache__/
+tools/.lo-profile/
+tools/vbaProject_fl.bin
+tools/vbaProject_v3.bin
+livrabile/*.xlsm
+tools/js/node_modules/

@@ -1,0 +1,83 @@
+Nr	Activ	Bloc	Fereastra	Titlu contine	Actiune	Valoare	Creeaza	Timeout sec	Observatii
+1	DA	F-22	SAP	SAP Easy Access	TASTE	CTRL+/			Cursorul in caseta de comanda (tu ai dat click acolo).
+2	DA	F-22	SAP	SAP Easy Access	TEXT	/nF-22			Factura de client in FI (credit note ar fi F-27: inca neinvatat, tichetele de credit note EP1 se opresc inainte de SAP).
+3	DA	F-22	SAP	SAP Easy Access	TASTE	ENTER			
+4	DA	F-22	SAP	Header Data	TASTE	CTRL+A		30	Cursorul e in Document Date cand se deschide ecranul; CTRL+A selecteaza o valoare ramasa.
+5	DA	F-22	SAP	Header Data	TEXT	{AZI}			Document Date = azi. Data umple campul: SAP sare singur in Type.
+6	DA	F-22	SAP	Header Data	TASTE	URMATORUL TAB CTRL+A			URMATORUL: in Type (SAP a sarit singur; TAB doar daca lista de istoric l-a oprit); TAB: Company Code; CTRL+A selecteaza codul propus.
+7	DA	F-22	SAP	Header Data	TEXT	5570			Company Code (fix).
+8	DA	F-22	-		ASTEAPTA_LISTA	1500			Dupa 5570 SAP deschide lista de istoric (asa ai vazut in inregistrare).
+9	DA	F-22	SAP	Header Data	TASTE	URMATORUL TAB CTRL+A			Posting Date, apoi Period (tu: TAB TAB cu lista deschisa).
+10	DA	F-22	SAP	Header Data	TEXT	{LUNA}			Period = luna curenta (2 cifre): campul plin, SAP sare in Currency.
+11	DA	F-22	SAP	Header Data	TASTE	URMATORUL CTRL+A			In Currency; CTRL+A selecteaza moneda propusa.
+12	DA	F-22	SAP	Header Data	TEXT	{F:Currency}			Currency din formular (de obicei GBP).
+13	DA	F-22	-		ASTEAPTA_LISTA	2000			Asteapta selectorul de istoric dupa Currency, cel mult 2 s, inainte de navigarea spre Account.
+14	DA	F-22	SAP	Header Data	TASTE	{F:Currency|INLOCUIESTE:GBP=CTRL+TAB*2 TAB;*=TAB*9}			Account (GBP = CTRL+TAB*2 TAB; alta moneda, de ex. EUR -> TAB*9).
+15	DA	F-22	SAP	Header Data	TEXT	{F:Customer Number}			Account = Customer Number din formular.
+16	DA	F-22	SAP	Header Data	VERIFICA	{F:Customer Number}|RELUARE:F-22			Inainte de ENTER: campul Account are clientul? Litere pierdute = scrie din nou; alt camp (tastele au luat-o inaintea SAP) = /n si F-22 de la inceput, o data, mai rar; a doua oara oprire, nimic salvat.
+17	DA	F-22	SAP	Header Data	TASTE	ENTER			Se deschide Item 1.
+18	DA	F-22	SAP	Add Customer Item	TEXT	{F:Gross|0.00}		30	Item 1, Amount = Gross (cu punct, fara separator de mii: 56763.54). Cursorul e aici cand se deschide ecranul.
+19	DA	F-22	SAP	Add Customer Item	TASTE	{F:Currency|INLOCUIESTE:GBP=TAB;*=TAB*2}			Tax Amount (GBP = TAB; alta moneda, de ex. EUR, afiseaza Amount in LC -> TAB*2).
+20	DA	F-22	SAP	Add Customer Item	TEXT	{F:VAT|0.00}			Tax Amount = VAT.
+21	DA	F-22	SAP	Add Customer Item	TASTE	CTRL+TAB SHIFT+TAB*2			Verificat la prima rulare (AFC0003432, 21.11.2026): tu ai dat click in Text. CTRL+TAB = grupul Next line item (PstKy), SHIFT+TAB*2 = inapoi peste butonul Long Texts, in Text. Daca nu ajunge in Text: TAB*20 de la Tax Amount (numarat pe captura).
+22	DA	F-22	SAP	Add Customer Item	TEXT	{F:Purchase Order Number|TEXT_PO_EP1}			Text = descrierea din scan pentru JosefE_EP1 (Any other details la ContractsTeam_EP1; cel mult 49 de caractere: 50 umplu caseta si SAP sare singur in PstKy), Purchase Order: <numar> pentru JackR_EP1, PO: <numar> pentru celelalte formulare.
+23	DA	F-22	SAP	Add Customer Item	TASTE	TAB*2			Ca tine: butonul Long Texts, apoi PstKy.
+24	DA	F-22	SAP	Add Customer Item	TEXT	50			PstKy 50 (factura; la credit note ar fi 40). Campul plin: SAP sare in Account.
+25	DA	F-22	SAP	Add Customer Item	TASTE	URMATORUL			In Account (TAB doar daca lista de istoric l-a oprit).
+26	DA	F-22	SAP	Add Customer Item	TEXT	{F:General Ledger Code}			Account = General Ledger Code din formular.
+27	DA	F-22	SAP	Add Customer Item	TASTE	ENTER			Daca suma nu e inca aprobata, SAP ramane aici cu "Credit limit is exceeded" jos.
+28	DA	F-22	-		CREDIT_LIMIT	Add Customer Item			Credit limit: daca dupa 5 s ecranul e tot Add Customer Item, robotul NU apasa ENTER: iese fara Save (F3, Exit Editing -> Yes) la SAP Easy Access, pune tichetul pe Awaiting Info (Amount not approved yet. Waiting for approval) si se opreste. DE CONFIRMAT in Test cu Pasi la 5 s: Yes e butonul implicit din Exit Editing.
+29	DA	F-22	SAP	Add G/L Account Item	TEXT	{F:Net|0.00}		30	Item 2, Amount = Net. Cursorul e aici cand se deschide ecranul.
+30	DA	F-22	SAP	Add G/L Account Item	TASTE	{F:Currency|INLOCUIESTE:GBP=TAB;*=TAB*2}			Tax Code (GBP = TAB; alta moneda, de ex. EUR, afiseaza Amount in LC -> TAB*2).
+31	DA	F-22	SAP	Add G/L Account Item	TEXT	{COD_TVA}			Codul de TVA din VAT / Net: 20% O3, 23% S1, 0% A4 sau A0 (robotul te intreaba inainte de SAP), altfel oprire inainte de SAP. Campul plin: SAP sare singur. Intercompany_EP1 (v3.85): A4 (Config CodTvaIntercompany).
+32	DA	F-22	SAP	Add G/L Account Item	TASTE	URMATORUL			Dupa codul de TVA SAP sare singur in campul urmator (Business Area); TAB doar daca lista de istoric l-a oprit.
+33	DA	Item 2	-		DACA	{ITEM2_STANDARD}			Spares, Chargeable si JackR_EP1, plus cereri PDF fara Cost Centre. Intercompany si cererile PDF cu Cost Centre au drum separat spre Text.
+34	DA	Item 2	SAP	Add G/L Account Item	TASTE	TAB*13			Ca tine: dupa codul de TVA, 13 TAB pana la Text.
+35	DA	Item 2 CC	-		DACA	{BUSINESS_AREA}			Intercompany_EP1 sau cerere PDF EP1 cu Cost Centre: Business Area si Cost Center. La cerere PDF, Business Area este 1090.
+36	DA	Item 2 CC	SAP	Add G/L Account Item	TEXT	{BUSINESS_AREA}			Business Area 1090 (din inregistrarea ta). Campul plin: SAP sare singur in campul urmator.
+37	DA	Item 2 CC	SAP	Add G/L Account Item	TASTE	URMATORUL			In Cost Center (TAB doar daca lista de istoric l-a oprit).
+38	DA	Item 2 CC	SAP	Add G/L Account Item	TEXT	{F:Cost Centre}			Cost Center = Cost Centre din formular (C21). Fara el SAP cere "an assignment to a CO object".
+39	DA	Item 2 CC	SAP	Add G/L Account Item	TASTE	TAB*13			Dupa completarea Cost Center, 13 TAB pana la Text. DE CONFIRMAT in Test cu Pasi unde este cursorul inainte de tastare.
+40	DA	Item 2 fara CC	-		DACA	{FARA_BUSINESS_AREA}			v3.85, Intercompany_EP1 fara Cost Centre (C21 gol): Business Area si Cost Center raman goale.
+41	DA	Item 2 fara CC	SAP	Add G/L Account Item	TASTE	CTRL+TAB SHIFT+TAB*2			DE CONFIRMAT la prima rulare intercompany fara Cost Centre: ca la Item 1, in Text.
+42	DA	F-22	SAP	Add G/L Account Item	TEXT	{F:Purchase Order Number|TEXT_PO_EP1}			Acelasi text ca la Item 1.
+43	DA	F-22	SAP	Add G/L Account Item	TASTE	CTRL+TAB			Ca tine: iese din Text (inchide lista de istoric), ca Alt+A sa ajunga la meniu.
+44	DA	Text	SAP	Add G/L Account Item	TASTE	ALT+A DOWN*5 ENTER			Verificat la prima rulare (AFC0003432, 21.11.2026): meniul Extras (litera subliniata a), DOWN*5 = Document Texts (primul DOWN doar intra in meniu). Tu ai facut-o cu mouse-ul.
+45	DA	Text	POPUP	Texts in Accounting Doc	TASTE	F2		30	Dublu click = F2 pe randul Correspondence (cursorul e pe el cand se deschide fereastra): deschide editorul.
+46	DA	Text	-		CLIPBOARD	{TEXT_SPARES}			Textul de corespondenta din formular (Spares: FTAO, PO, Industrial ... boiler spares invoices + tabel + Please see...; Chargeable: FTAO, Text/Description, SAP Text; JackR_EP1: Contact Name/Reference No exact, apoi randurile din Text/description).
+47	DA	Text	SAP	Change Correspondence	TASTE	CTRL+V		30	DE CONFIRMAT in Test cu Pasi la 5 s: lipirea pastreaza randurile (tu ai scris cu SHIFT+ENTER intre randuri).
+48	DA	Text	SAP	Change Correspondence	TASTE	F3			Back: textul ramane la document.
+49	DA	Text	POPUP	Texts in Accounting Doc	TASTE	ENTER		30	Bifa verde.
+50	DA	Salvare	SAP	Correct G/L	TASTE	ALT+V O		30	Meniul Environment (litera v) > Correspondence (litera o).
+51	DA	Salvare	POPUP	Correspondence selection	ASTEAPTA_SCHIMBARE	1500		30	Asteapta lista de corespondenta sa stea nemiscata 1,5 s inainte de TAB.
+52	DA	Salvare	POPUP	Correspondence selection	TASTE	TAB*22 ENTER		30	Verificat la prima rulare (AFC0003432, 21.11.2026): ca tine: TAB*22 pana la ZINV (randul 12 din 12), ENTER. Daca lista se schimba, ZINV nu mai e pe randul 12.
+53	DA	Salvare	SAP	Correct G/L	TASTE	SHIFT+F9		30	Document > Simulate. Balanta trebuie sa fie 0,00.
+54	DA	Salvare	SAP	Display Overview	TASTE	CTRL+S	FACTURA	30	Post: factura se creeaza. In modul Test robotul se opreste inainte.
+55	DA	Salvare	SAP	Enter Customer	ASTEAPTA_SCHIMBARE	800|15000		60	Cat lucreaza SAP la postare.
+56	DA	Salvare	SAP	Header Data	TASTE_PANA_LA	ENTER|3		60	ENTER peste avertizari (de ex. la S1 "Document contains VAT reg. no"), pana revine ecranul de antet cu "Document ... was posted" jos.
+57	DA	FB03	SAP	Header Data	TASTE	CTRL+/			
+58	DA	FB03	SAP	Header Data	TEXT	/nFB03			Afisarea documentului: SAP propune numarul documentului tocmai postat.
+59	DA	FB03	SAP	Header Data	TASTE	ENTER			
+60	DA	FB03	POPUP	Exit Editing	TASTE_DACA_APARE	ENTER		3	Doar daca SAP intreaba la iesirea din F-22 (factura e deja postata): Yes.
+61	DA	FB03	SAP	Display Document	CITESTE	FACTURA		30	Ctrl+A, Ctrl+C pe numarul propus (cum ai zis tu) si il scrie in Rezultate; {FACTURA} (ultima citita) pentru F.61 si PDF, {FACTURI} (toate) pentru tichet.
+62	DA	F.61	SAP	Display Document	TASTE	CTRL+/			
+63	DA	F.61	SAP	Display Document	TEXT	/nF.61			
+64	DA	F.61	SAP	Display Document	TASTE	ENTER			
+65	DA	F.61	SAP	Trigger for Correspondence	TASTE	CTRL+A		30	Cursorul e in Correspondence.
+66	DA	F.61	SAP	Trigger for Correspondence	TEXT	ZINV			Corespondenta facturii (la credit note ar fi SAP11).
+67	DA	F.61	SAP	Trigger for Correspondence	TASTE	TAB*3 CTRL+A			Ca tine: TAB*3 la Company code.
+68	DA	F.61	SAP	Trigger for Correspondence	TEXT	5570			
+69	DA	F.61	-		ASTEAPTA_LISTA	1500			Lista de istoric de sub 5570.
+70	DA	F.61	SAP	Trigger for Correspondence	TASTE	URMATORUL TAB*8 CTRL+A			Verificat la prima rulare (AFC0003432, 21.11.2026): Document number (tu nu l-ai completat): dupa Company code, pe fiecare rand camp, to, buton; numarat pe captura.
+71	DA	F.61	SAP	Trigger for Correspondence	TEXT	{FACTURA}			Doar factura robotului (nu cererile colegilor); la un tichet intercompany cu mai multe formulare, factura formularului curent.
+72	DA	F.61	SAP	Trigger for Correspondence	TASTE	F8			Execute.
+73	DA	F.61	POPUP	Information	TASTE_DACA_APARE	ENTER		5	OK, doar daca apare: la prima rulare din 21.11.2026 dupa F8 a venit direct Correspondence requests.
+74	DA	F.61	POPUP	Correspondence requests	TASTE	ENTER		30	Yes.
+75	DA	F.61	POPUP	Output Parameters	TASTE	CTRL+A		30	Cursorul e in Output Device; CTRL+A selecteaza ce a ramas acolo.
+76	DA	F.61	POPUP	Output Parameters	TEXT	OMS_PDF-2-MAIL			PDF-ul facturii vine pe mail de la VPSX Oms-prod.
+77	DA	F.61	POPUP	Output Parameters	TASTE	ENTER			
+78	DA	F.61	SAP	SAP Easy Access	TASTE_PANA_LA	F3|4		30	Inapoi la SAP Easy Access, ca urmatoarea rulare sa porneasca de acolo.
+79	DA	Factura PDF	-		FACTURA_MAIL	{FACTURA}			Outlook: mailul OMS Print-to-File Result de la VPSX Oms-prod cu EP1*.pdf; robotul verifica numarul in PDF si il salveaza ca <nr>.pdf in dosarul tichetului (la Spares cu tabelul dupa factura; la Chargeable doar factura). Asteapta cel mult MailFacturaMin minute (Config).
+80	DA	Factura PDF	-		FORMULAR_URMATOR				v3.85, Intercompany_EP1: daca tichetul mai are un formular (Secondary / Tertiary Attachment), robotul il incarca si reia de la F-22 pentru factura lui. La ultimul formular (si la Spares, Chargeable, JackR_EP1) merge mai departe.
+81	DA	Factura PDF	-		BINDER_FINAL	{FACTURI}			Numarul pe formular (Spares: G6 rosu; Chargeable: F6 negru; JackR_EP1: C3 negru; Intercompany_EP1: C3, in dreapta textului). JosefE_EP1: scanul original complet. Binder final <nr>_<tichet>.pdf.
+82	DA	Tichet inchidere	-		TICHET_INCHIDE	{FACTURI}			Ataseaza <nr>.pdf (la intercompany, toate facturile) si <nr>_<tichet>.pdf, inchide tichetul (Invoice Numbers, Propose Solution), apoi copiaza dosarul pe share (Config DosarShare3rdPartyHCGB).

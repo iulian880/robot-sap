@@ -1,0 +1,99 @@
+Sablon	Tip	Foaie	Celula	Nume	Valoare exemplu	Sistem	Observatii
+PPT_EN	SABLON	Individual charging		PPT_EN		PT	livrat cu Robot SAP v3.61: formularul PPT in engleza (Individual charging, PTDE_PPT), cu pasii sistemului PT
+PPT_EN	CAMP	Individual charging	B2	Einzelbeauftragung an GS/OBC			
+PPT_EN	CAMP	Individual charging	G8	Belegart (Rechnung / Gutschrift)			
+PPT_EN	CAMP	Individual charging	N8	Dok.Währung			
+PPT_EN	CAMP	Individual charging	G10	Kunde (Intercompany/Dritte)			
+PPT_EN	CAMP	Individual charging	G12	Kundesitz (Inland/Ausland)			
+PPT_EN	CAMP	Individual charging	N12	Referenz			
+PPT_EN	CAMP	Individual charging	G20	Detaillierte Leistungsbeschreibung			
+PPT_EN	CAMP	Individual charging	G24	Leistungszeitraum bzw -datum			
+PPT_EN	CAMP	Individual charging	G26	Art der Serviceleistung			
+PPT_EN	CAMP	Individual charging	H27	Auftragsart			
+PPT_EN	CAMP	Individual charging	L27	Auftragsgrund			
+PPT_EN	CAMP	Individual charging	H29	Kontenfindung			
+PPT_EN	CAMP	Individual charging	H31	LZB-Kennzeichen (1)			
+PPT_EN	CAMP	Individual charging	C35	Pos. [1]			
+PPT_EN	CAMP	Individual charging	D35	SNR-Nr. [1]			
+PPT_EN	CAMP	Individual charging	G35	Menge [1]			
+PPT_EN	CAMP	Individual charging	H35	Preis pro ME [1]			
+PPT_EN	CAMP	Individual charging	I35	Sender-CO-Objekt in der GmbH (3) [1]			
+PPT_EN	CAMP	Individual charging	J35	Sender-CO-Objekt in der GmbH (3) [1] J35			
+PPT_EN	CAMP	Individual charging	K35	Empfänger CO-Objekt (beim Kunden) [1]			
+PPT_EN	CAMP	Individual charging	M35	Beschreibung der Position [1]			
+PPT_EN	CAMP	Individual charging	O35	Gesamtbetrag [1]			
+PPT_EN	CAMP	Individual charging	C36	Pos. [2]			
+PPT_EN	CAMP	Individual charging	D36	SNR-Nr. [2]			
+PPT_EN	CAMP	Individual charging	G36	Menge [2]			
+PPT_EN	CAMP	Individual charging	H36	Preis pro ME [2]			
+PPT_EN	CAMP	Individual charging	I36	Sender-CO-Objekt in der GmbH (3) [2]			
+PPT_EN	CAMP	Individual charging	J36	Sender-CO-Objekt in der GmbH (3) [2] J36			
+PPT_EN	CAMP	Individual charging	K36	Empfänger CO-Objekt (beim Kunden) [2]			
+PPT_EN	CAMP	Individual charging	M36	Beschreibung der Position [2]			
+PPT_EN	CAMP	Individual charging	O36	Gesamtbetrag [2]			
+PPT_EN	CAMP	Individual charging	C37	Pos. [3]			
+PPT_EN	CAMP	Individual charging	D37	SNR-Nr. [3]			
+PPT_EN	CAMP	Individual charging	G37	Menge [3]			
+PPT_EN	CAMP	Individual charging	H37	Preis pro ME [3]			
+PPT_EN	CAMP	Individual charging	I37	Sender-CO-Objekt in der GmbH (3) [3]			
+PPT_EN	CAMP	Individual charging	J37	Sender-CO-Objekt in der GmbH (3) [3] J37			
+PPT_EN	CAMP	Individual charging	K37	Empfänger CO-Objekt (beim Kunden) [3]			
+PPT_EN	CAMP	Individual charging	M37	Beschreibung der Position [3]			
+PPT_EN	CAMP	Individual charging	O37	Gesamtbetrag [3]			
+PPT_EN	CAMP	Individual charging	M38	M38			
+PPT_EN	CAMP	Individual charging	O38	O38			
+PPT_EN	CAMP	Individual charging	H44	Ansprechpartner (Abteilung/Person)			
+PPT_EN	CAMP	Individual charging	K46	Verkaufsorganisation			
+PPT_EN	CAMP	Individual charging	K47	Werk/Organisation			
+PPT_EN	CAMP	Individual charging	K48	Werk Warenlieferungen (nur für Korrekturen von			
+PPT_EN	CAMP	Individual charging	H53	Kontinent			
+PPT_EN	CAMP	Individual charging	J53	Land			
+PPT_EN	CAMP	Individual charging	L53	Stadt			
+PPT_EN	CAMP	Individual charging	N53	Kunde			
+PPT_EN	CAMP	Individual charging	H56	Auftraggeber (AG)			
+PPT_EN	CAMP	Individual charging	H57	(="Hauptsitz" der Empfänger)			
+PPT_EN	CAMP	Individual charging	D58	AG-Nr			
+PPT_EN	CAMP	Individual charging	H58	H58			
+PPT_EN	CAMP	Individual charging	H64	Umsatzsteuer-Id.Nr			
+PPT_EN	CAMP	Individual charging	D65	D65			
+PPT_EN	CAMP	Individual charging	H68	Name/Abteilung Leistungsempfänger			
+PPT_EN	CAMP	Individual charging	H75	Vertragsnummer			
+PPT_EN	CAMP	Individual charging	K82	Interner Beleg (Druck und Sendung des Belegs an			
+PPT_EN	CAMP	Individual charging	C87	Mitteilung an GS/OBC für die Verrechnung (wird			
+PPT_EN	CAMP	Individual charging	G90	Version			
+PPT_EN	ETICHETA	Individual charging	I3	Fields in red are mandatory			
+PPT_EN	ETICHETA	Individual charging	C8	Document Type (invoice/credit note)			
+PPT_EN	ETICHETA	Individual charging	M8	Doc. Currency			
+PPT_EN	ETICHETA	Individual charging	C10	Customers (intercompany/third party)			
+PPT_EN	ETICHETA	Individual charging	C12	Customer Location (domestic/abroad)			
+PPT_EN	ETICHETA	Individual charging	M12	Reference:			
+PPT_EN	ETICHETA	Individual charging	G15	PTDE_PPT			
+PPT_EN	ETICHETA	Individual charging	C20	Detailed description of services			
+PPT_EN	ETICHETA	Individual charging	C22	Please pay attention to language			
+PPT_EN	ETICHETA	Individual charging	C24	Period and date of service			
+PPT_EN	ETICHETA	Individual charging	C26	Type of services			
+PPT_EN	ETICHETA	Individual charging	G27	Order Type:			
+PPT_EN	ETICHETA	Individual charging	K27	Order reason:			
+PPT_EN	ETICHETA	Individual charging	G29	GL-account:			
+PPT_EN	ETICHETA	Individual charging	C33	Items			
+PPT_EN	ETICHETA	Individual charging	C34	Pos.			
+PPT_EN	ETICHETA	Individual charging	D34	Material Number			
+PPT_EN	ETICHETA	Individual charging	G34	Quantity			
+PPT_EN	ETICHETA	Individual charging	H34	Price each piece (net)			
+PPT_EN	ETICHETA	Individual charging	I34	Sender CO object in the GmbH (3)			
+PPT_EN	ETICHETA	Individual charging	K34	Recipient CO object			
+PPT_EN	ETICHETA	Individual charging	O34	Total amount			
+PPT_EN	ETICHETA	Individual charging	J46	Sales organization:			
+PPT_EN	ETICHETA	Individual charging	J47	Plant/Organization:			
+PPT_EN	ETICHETA	Individual charging	H52	Continent			
+PPT_EN	ETICHETA	Individual charging	J52	Country			
+PPT_EN	ETICHETA	Individual charging	L52	City			
+PPT_EN	ETICHETA	Individual charging	N52	Customer			
+PPT_EN	ETICHETA	Individual charging	C53	Location / entity of the recipient			
+PPT_EN	ETICHETA	Individual charging	C56	Customer			
+PPT_EN	ETICHETA	Individual charging	C58	SP-No:			
+PPT_EN	ETICHETA	Individual charging	C64	VAT ID No.			
+PPT_EN	ETICHETA	Individual charging	C68	Name and department of service recipient			
+PPT_EN	ETICHETA	Individual charging	C69	Name and department are copied to document			
+PPT_EN	ETICHETA	Individual charging	C75	Contract number			
+PPT_EN	ETICHETA	Individual charging	C90	Version			

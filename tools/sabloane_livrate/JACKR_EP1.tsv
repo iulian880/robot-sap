@@ -1,0 +1,33 @@
+Sablon	Tip	Foaie	Celula	Nume	Valoare exemplu	Sistem	Observatii
+JackR_EP1	SABLON	Invoice		JackR_EP1		EP1	livrat cu Robot SAP v3.73: VO Invoice Request Form (Industrial), foaia Invoice; foaia Credit (credit note) se opreste inainte de SAP. Etichetele in B, valorile in C.
+JackR_EP1	ETICHETA	Invoice	B3	Invoice Number (finance only)			
+JackR_EP1	ETICHETA	Invoice	B5	Invoice Request Form			
+JackR_EP1	ETICHETA	Invoice	B8	Account Number: (if app.)			
+JackR_EP1	ETICHETA	Invoice	B11	Invoice To			
+JackR_EP1	ETICHETA	Invoice	B19	Contact Name/Reference No			
+JackR_EP1	ETICHETA	Invoice	B20	General Ledger Code			
+JackR_EP1	ETICHETA	Invoice	B21	Cost Centre			
+JackR_EP1	ETICHETA	Invoice	B24	Amount			
+JackR_EP1	ETICHETA	Invoice	B25	Net			
+JackR_EP1	ETICHETA	Invoice	B26	VAT			
+JackR_EP1	ETICHETA	Invoice	B27	Gross			
+JackR_EP1	ETICHETA	Invoice	B30	Text/description to be entered on invoice			
+JackR_EP1	ETICHETA	Invoice	B44	Invoice requested by			
+JackR_EP1	ETICHETA	Invoice	B46	Department			
+JackR_EP1	CAMP	Invoice	C3	Invoice Number			
+JackR_EP1	CAMP	Invoice	C8	Customer Number			
+JackR_EP1	CAMP	Invoice	C19	Contact Name at Company			
+JackR_EP1	CAMP	Invoice	C19	Purchase Order Number			
+JackR_EP1	CAMP	Invoice	C20	General Ledger Code			
+JackR_EP1	CAMP	Invoice	C21	Cost Centre			
+JackR_EP1	CAMP	Invoice	C24	Currency			
+JackR_EP1	CAMP	Invoice	C25	Net			
+JackR_EP1	CAMP	Invoice	C26	VAT			
+JackR_EP1	CAMP	Invoice	C27	Gross			
+JackR_EP1	CAMP	Invoice	C30	Text Description [1]			
+JackR_EP1	CAMP	Invoice	C31	Text Description [2]			
+JackR_EP1	CAMP	Invoice	C32	Text Description [3]			
+JackR_EP1	CAMP	Invoice	C33	Text Description [4]			
+JackR_EP1	CAMP	Invoice	C34	Text Description [5]			
+JackR_EP1	CAMP	Invoice	C35	Text Description [6]			
+JackR_EP1	CAMP	Invoice	C44	Invoice requested by			

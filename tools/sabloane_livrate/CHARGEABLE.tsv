@@ -1,0 +1,31 @@
+Sablon	Tip	Foaie	Celula	Nume	Valoare exemplu	Sistem	Observatii
+Chargeable	SABLON	Sheet1	MOBIL	Chargeable		EP1	livrat cu Robot SAP v3.57: Invoice Request Form (INB / INC Chargeable), foaia Sheet1. MOBIL = randurile pot fi mutate: etichetele si campurile se cauta deplasate.
+Chargeable	ETICHETA	Sheet1	A2	Thermotechnology			
+Chargeable	ETICHETA	Sheet1	E6	Invoice Number:			
+Chargeable	ETICHETA	Sheet1	D9	Invoice Request Form			
+Chargeable	ETICHETA	Sheet1	A12	Account Number: (if app.)			
+Chargeable	ETICHETA	Sheet1	A15	Invoice To:			
+Chargeable	ETICHETA	Sheet1	A23	Contact Name/Reference No:			
+Chargeable	ETICHETA	Sheet1	A25	General Ledger Code:			
+Chargeable	ETICHETA	Sheet1	A27	Cost Centre:			
+Chargeable	ETICHETA	Sheet1	B30	Net Amount			
+Chargeable	ETICHETA	Sheet1	B31	VAT			
+Chargeable	ETICHETA	Sheet1	B32	Gross Amount			
+Chargeable	ETICHETA	Sheet1	A35	Text/Description to be entered on Invoice:			
+Chargeable	ETICHETA	Sheet1	A48	SAP Text:			
+Chargeable	ETICHETA	Sheet1	A54	Invoice requested by:			
+Chargeable	ETICHETA	Sheet1	A58	Department:			
+Chargeable	ETICHETA	Sheet1	A61	Line Manager/Director:			
+Chargeable	CAMP	Sheet1	F6	Invoice Number			
+Chargeable	CAMP	Sheet1	E12	Customer Number			
+Chargeable	CAMP	Sheet1	E23	Contact Name at Company			
+Chargeable	CAMP	Sheet1	E25	General Ledger Code			
+Chargeable	CAMP	Sheet1	E27	Cost Centre			
+Chargeable	CAMP	Sheet1	E29	Currency			
+Chargeable	CAMP	Sheet1	E30	Net			
+Chargeable	CAMP	Sheet1	E31	VAT			
+Chargeable	CAMP	Sheet1	E32	Gross			
+Chargeable	CAMP	Sheet1	E35	Text Description			
+Chargeable	CAMP	Sheet1	E35	Purchase Order Number			
+Chargeable	CAMP	Sheet1	E48	SAP Text			
+Chargeable	CAMP	Sheet1	F48	SAP Code			

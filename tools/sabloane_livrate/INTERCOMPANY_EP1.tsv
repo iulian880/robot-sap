@@ -1,0 +1,36 @@
+Sablon	Tip	Foaie	Celula	Nume	Valoare exemplu	Sistem	Observatii
+Intercompany_EP1	SABLON	Invoice	MOBIL	Intercompany_EP1		EP1	livrat cu Robot SAP v3.85: VO Invoice Request Form intercompany (HC Central Charge), fara TVA: suma in Amount (C24, format cu simbolul monedei), Net / VAT / Gross goale. Recunoscut doar cu Amount numeric si Net / VAT / Gross goale (altfel e JackR_EP1). Clientul si PO-ul vin din Description-ul tichetului (randul cu textul din C3). Un tichet poate avea mai multe formulare (Primary / Secondary / Tertiary Attachment): o factura pentru fiecare, un singur binder. MOBIL = randurile de jos pot fi mutate.
+Intercompany_EP1	ETICHETA	Invoice	B3	Invoice Number (finance only)			
+Intercompany_EP1	ETICHETA	Invoice	B5	Invoice Request Form			
+Intercompany_EP1	ETICHETA	Invoice	B8	Account Number: (if app.)			
+Intercompany_EP1	ETICHETA	Invoice	B11	Invoice To			
+Intercompany_EP1	ETICHETA	Invoice	B19	Contact Name/Reference No			
+Intercompany_EP1	ETICHETA	Invoice	B20	General Ledger Code			
+Intercompany_EP1	ETICHETA	Invoice	B21	Cost Centre			
+Intercompany_EP1	ETICHETA	Invoice	B24	Amount			
+Intercompany_EP1	ETICHETA	Invoice	B25	Net			
+Intercompany_EP1	ETICHETA	Invoice	B26	VAT			
+Intercompany_EP1	ETICHETA	Invoice	B27	Gross			
+Intercompany_EP1	ETICHETA	Invoice	B30	Text/description to be entered on invoice			
+Intercompany_EP1	ETICHETA	Invoice	B44	Invoice requested by			
+Intercompany_EP1	ETICHETA	Invoice	B46	Department			
+Intercompany_EP1	CAMP	Invoice	C3	Invoice Number			
+Intercompany_EP1	CAMP	Invoice	C3	SLA Reference			
+Intercompany_EP1	CAMP	Invoice	C3	Purchase Order Number			
+Intercompany_EP1	CAMP	Invoice	C8	Customer Number			
+Intercompany_EP1	CAMP	Invoice	C11	Invoice To			
+Intercompany_EP1	CAMP	Invoice	C19	Contact Name at Company			
+Intercompany_EP1	CAMP	Invoice	C20	General Ledger Code			
+Intercompany_EP1	CAMP	Invoice	C21	Cost Centre			
+Intercompany_EP1	CAMP	Invoice	C24	Amount			
+Intercompany_EP1	CAMP	Invoice	C24	Currency			
+Intercompany_EP1	CAMP	Invoice	C25	Net			
+Intercompany_EP1	CAMP	Invoice	C26	VAT			
+Intercompany_EP1	CAMP	Invoice	C27	Gross			
+Intercompany_EP1	CAMP	Invoice	C30	Text Description [1]			
+Intercompany_EP1	CAMP	Invoice	C31	Text Description [2]			
+Intercompany_EP1	CAMP	Invoice	C32	Text Description [3]			
+Intercompany_EP1	CAMP	Invoice	C33	Text Description [4]			
+Intercompany_EP1	CAMP	Invoice	C34	Text Description [5]			
+Intercompany_EP1	CAMP	Invoice	C35	Text Description [6]			
+Intercompany_EP1	CAMP	Invoice	C44	Invoice requested by			

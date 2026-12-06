@@ -1,0 +1,51 @@
+Nr	Activ	Bloc	Fereastra	Titlu contine	Actiune	Valoare	Creeaza	Timeout sec	Observatii
+1	DA	Incarcare fisier	SAP	SAP Easy Access	TASTE	CTRL+/			Caseta de comanda (ca la S4).
+2	DA	Incarcare fisier	SAP	SAP Easy Access	TEXT	/n/RB04/YP3_CMR_DMR_N			Tranzactia de upload POE: Credit / Debit Notes Excel Upload (din Favorites, in inregistrare).
+3	DA	Incarcare fisier	SAP	SAP Easy Access	TASTE	ENTER			
+4	DA	Incarcare fisier	SAP	Credit / Debit Notes Excel Upload	TEXT	{CALE_FISIER}		30	Excel File to read data from: cursorul e deja in camp (gol), ca la S4. Robotul scrie calea formularului; Excel Worksheet ramane Basic Testcase.
+5	DA	Incarcare fisier	SAP	Credit / Debit Notes Excel Upload	TASTE	F8			Execute (ceasul din bara).
+6	DA	Incarcare fisier	SAP	Credit / Debit Notes Excel Upload	ASTEAPTA_SCHIMBARE	5000|20000		300	Lista cu randurile din formular (in inregistrare ~6 s). Titlul nu se schimba, deci astept sa se aseze ecranul.
+7	DA	Creare comenzi	SAP	Credit / Debit Notes Excel Upload	TASTE	CTRL+TAB*2 TAB*3 ENTER	COMANDA	40	Butonul Create: ca la S4 (CTRL+TAB*2 TAB*3 ENTER)
+8	DA	Creare comenzi	SAP	Credit / Debit Notes Excel Upload	ASTEAPTA_SCHIMBARE	5000|20000		300	Timp pentru crearea comenzii (ca la S4). Toate randurile primesc aceeasi comanda.
+9	DA	Export comenzi	SAP	Credit / Debit Notes Excel Upload	TASTE	SHIFT+F10		40	Meniu contextual (ca la S4; exportul nu are taste).
+10	DA	Export comenzi	SAP	Credit / Debit Notes Excel Upload	ASTEAPTA_SCHIMBARE	5000|10000		90	
+11	DA	Export comenzi	SAP	Credit / Debit Notes Excel Upload	TASTE	DOWN*6 ENTER			Spreadsheet DOWN * 6
+12	DA	Export comenzi	POPUP	Select Spreadsheet	TASTE	ENTER		10	Formatul propus: 31 Excel - Office Open XML (XLSX); ENTER = bifa verde.
+13	DA	Export comenzi	POPUP	Save As	TEXT	{NUME_FISIER}_ORDERS_{STAMP}		30	Numele exportului in fereastra Save As a Windows (dosarul Downloads, propus de SAP).
+14	DA	Export comenzi	POPUP	Save As	TASTE	ENTER			Save. Excel deschide exportul.
+15	DA	Export comenzi	-		EXPORT	{NUME_FISIER}_ORDERS_{STAMP};SD Document;COMENZI;Sold-To Party|Sold-To Pt|Sold-to party|Customer		15	Comenzile din coloana SD Doc. (dupa numele din capul de tabel), apoi inchide exportul.
+16	DA	Export comenzi	SAP	SAP Easy Access	TASTE_PANA_LA	F3|5		30	Inapoi cu F3 pana la SAP Easy Access (ca la S4).
+17	DA	Facturare VF04	SAP	SAP Easy Access	TASTE	CTRL+/			
+18	DA	Facturare VF04	SAP	SAP Easy Access	TEXT	/nVF04			
+19	DA	Facturare VF04	SAP	SAP Easy Access	TASTE	ENTER			
+20	DA	Facturare VF04	SAP	Maintain Billing Due List	TASTE	ALT+G DOWN RIGHT ENTER			Get Variant (tasta standard SAP; la S4: CTRL+TAB*6 TAB*2 ENTER).
+21	DA	Facturare VF04	POPUP	Find Variant	TEXT	IULIAN_947W		10	Varianta ta VF04, cu Order-related bifat (in POE e mereu nebifat).
+22	DA	Facturare VF04	POPUP	Find Variant	TASTE	ENTER			Incarca varianta.
+23	DA	Facturare VF04	SAP	Maintain Billing Due List	TASTE	TAB*7 ENTER			Selectie multipla SD Document (ca la S4).
+24	DA	Facturare VF04	-		CLIPBOARD	{COMENZI}			Comenzile in clipboard, fara nicio tasta.
+25	DA	Facturare VF04	POPUP	Multiple Selection for SD Document	TASTE	CTRL+TAB TAB*9 ENTER			Upload from clipboard (ca la S4).
+26	DA	Facturare VF04	POPUP	Multiple Selection for SD Document	ASTEAPTA_SCHIMBARE	400|800		30	
+27	DA	Facturare VF04	POPUP	Multiple Selection for SD Document	TASTE	CTRL+TAB ENTER			Copy (ca la S4).
+28	DA	Facturare VF04	SAP	Maintain Billing Due List	TASTE	F8			DisplayBillList (ca la S4).
+29	DA	Facturare VF04	SAP	Maintain Billing Due List	ASTEAPTA_SCHIMBARE	800|5000		120	Titlul nu se schimba aici, deci astept sa se aseze lista.
+30	DA	Facturare VF04	SAP	Maintain Billing Due List	TASTE	CTRL+TAB TAB*17	FACTURA		Collective billing document (ca la S4). Inainte robotul cere confirmare.
+31	DA	Facturare VF04	SAP	Maintain Billing Due List	ASTEAPTA_SCHIMBARE	3000|10000		300	Timp pentru facturare.
+32	DA	Facturare VF04	SAP	SAP Easy Access	TASTE_PANA_LA	F3|4		60	Inapoi cu F3 pana la SAP Easy Access.
+33	DA	Export facturi V.21	SAP	SAP Easy Access	TASTE	CTRL+/			
+34	DA	Export facturi V.21	SAP	SAP Easy Access	TEXT	/nV.21			
+35	DA	Export facturi V.21	SAP	SAP Easy Access	TASTE	ENTER			
+36	DA	Export facturi V.21	SAP	Log of Collective Run	TASTE	TAB*10			Creation Date (ca la S4).
+37	DA	Export facturi V.21	SAP	Log of Collective Run	TEXT	{AZI}			Data de azi.
+38	DA	Export facturi V.21	SAP	Log of Collective Run	TASTE	F8			Execute (ca la S4).
+39	DA	Export facturi V.21	SAP	Log of Collective Run	ASTEAPTA_SCHIMBARE	800|30000		120	Lista rularilor: in inregistrare a durat ~21 s.
+40	DA	Export facturi V.21	SAP	Log of Collective Run	TASTE	DOWN*50 CTRL+TAB TAB*16 ENTER			Ultima rulare de azi, apoi Documents (ca la S4).
+41	DA	Export facturi V.21	SAP	Log of Collective Run	ASTEAPTA_SCHIMBARE	800|3000		120	Lista facturilor (SD Document). In POE nu se schimba layout-ul.
+42	DA	Export facturi V.21	SAP	Log of Collective Run	TASTE	SHIFT+F10			Meniu contextual
+43	DA	Export facturi V.21	SAP	Log of Collective Run	ASTEAPTA_SCHIMBARE	250|800		30	
+44	DA	Export facturi V.21	SAP	Log of Collective Run	TASTE	DOWN*6 ENTER			Spreadsheet... (ca la S4). DE VERIFICAT o data.
+45	DA	Export facturi V.21	POPUP	Select Spreadsheet	TASTE	ENTER		10	Formatul XLSX propus; ENTER = bifa verde.
+46	DA	Export facturi V.21	POPUP	Save As	TEXT	{NUME_FISIER}_INVOICES_{STAMP}		30	Numele exportului (Downloads).
+47	DA	Export facturi V.21	POPUP	Save As	TASTE	ENTER			Save. Excel deschide exportul.
+48	DA	Export facturi V.21	-		EXPORT	{NUME_FISIER}_INVOICES_{STAMP};SD Document;FACTURI		15	Facturile din coloana SD Doc.
+49	DA	Tichet inchidere	-		TICHET_INCHIDE	{FACTURI}			Process tickets mode: inchide tichetul (Resolved, Solved) cu facturile citite, ca la PT. In Test nu scrie nimic; in Real cere confirmare.
+50	DA	Export facturi V.21	SAP	SAP Easy Access	TASTE_PANA_LA	F3|5		30	Inapoi la SAP Easy Access, ca urmatoarea rulare sa porneasca de acolo.

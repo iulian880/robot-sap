@@ -1,0 +1,105 @@
+Sablon	Tip	Foaie	Celula	Nume	Valoare exemplu	Sistem	Observatii
+Spares	SABLON	Data	MOBIL	Spares		EP1	livrat cu Robot SAP v3.46: Commercial Spares Invoice Request Form (VAT 20 UK / VAT 23 Northern Ireland), foaia Data. MOBIL = tabelul de produse poate avea alta lungime: etichetele si campurile de sub el se cauta mutate. Fara sistem pana la pasii SAP (EP1).
+Spares	ETICHETA	Data	B4	Customer Number			
+Spares	ETICHETA	Data	B6	Invoice Address			
+Spares	ETICHETA	Data	B13	Shipping Address			
+Spares	ETICHETA	Data	B19	General Ledger Code			
+Spares	ETICHETA	Data	B22	Description			
+Spares	ETICHETA	Data	C22	Part No.			
+Spares	ETICHETA	Data	D22	Quantity			
+Spares	ETICHETA	Data	E22	Commodity Code			
+Spares	ETICHETA	Data	F22	Weight (kg)			
+Spares	ETICHETA	Data	G22	Value			
+Spares	ETICHETA	Data	H22	Totals			
+Spares	ETICHETA	Data	G183	Grand Total			
+Spares	ETICHETA	Data	D185	Currency			
+Spares	ETICHETA	Data	D186	Net			
+Spares	ETICHETA	Data	D187	VAT			
+Spares	ETICHETA	Data	D188	Gross			
+Spares	ETICHETA	Data	B190	Contact Name at Company			
+Spares	ETICHETA	Data	B192	Purchase Order Number			
+Spares	ETICHETA	Data	B194	General Text			
+Spares	CAMP	Data	C4	Customer Number			
+Spares	CAMP	Data	C6	Invoice Address			
+Spares	CAMP	Data	C13	Shipping Address			
+Spares	CAMP	Data	C19	General Ledger Code			
+Spares	CAMP	Data	B23	Description [1]			
+Spares	CAMP	Data	C23	Part No. [1]			
+Spares	CAMP	Data	D23	Quantity [1]			
+Spares	CAMP	Data	E23	Commodity Code [1]			
+Spares	CAMP	Data	F23	Weight (kg) [1]			
+Spares	CAMP	Data	G23	Value [1]			
+Spares	CAMP	Data	H23	Totals [1]			
+Spares	CAMP	Data	B24	Description [2]			
+Spares	CAMP	Data	C24	Part No. [2]			
+Spares	CAMP	Data	D24	Quantity [2]			
+Spares	CAMP	Data	E24	Commodity Code [2]			
+Spares	CAMP	Data	F24	Weight (kg) [2]			
+Spares	CAMP	Data	G24	Value [2]			
+Spares	CAMP	Data	H24	Totals [2]			
+Spares	CAMP	Data	B25	Description [3]			
+Spares	CAMP	Data	C25	Part No. [3]			
+Spares	CAMP	Data	D25	Quantity [3]			
+Spares	CAMP	Data	E25	Commodity Code [3]			
+Spares	CAMP	Data	F25	Weight (kg) [3]			
+Spares	CAMP	Data	G25	Value [3]			
+Spares	CAMP	Data	H25	Totals [3]			
+Spares	CAMP	Data	B26	Description [4]			
+Spares	CAMP	Data	C26	Part No. [4]			
+Spares	CAMP	Data	D26	Quantity [4]			
+Spares	CAMP	Data	E26	Commodity Code [4]			
+Spares	CAMP	Data	F26	Weight (kg) [4]			
+Spares	CAMP	Data	G26	Value [4]			
+Spares	CAMP	Data	H26	Totals [4]			
+Spares	CAMP	Data	B27	Description [5]			
+Spares	CAMP	Data	C27	Part No. [5]			
+Spares	CAMP	Data	D27	Quantity [5]			
+Spares	CAMP	Data	E27	Commodity Code [5]			
+Spares	CAMP	Data	F27	Weight (kg) [5]			
+Spares	CAMP	Data	G27	Value [5]			
+Spares	CAMP	Data	H27	Totals [5]			
+Spares	CAMP	Data	B28	Description [6]			
+Spares	CAMP	Data	C28	Part No. [6]			
+Spares	CAMP	Data	D28	Quantity [6]			
+Spares	CAMP	Data	E28	Commodity Code [6]			
+Spares	CAMP	Data	F28	Weight (kg) [6]			
+Spares	CAMP	Data	G28	Value [6]			
+Spares	CAMP	Data	H28	Totals [6]			
+Spares	CAMP	Data	B29	Description [7]			
+Spares	CAMP	Data	C29	Part No. [7]			
+Spares	CAMP	Data	D29	Quantity [7]			
+Spares	CAMP	Data	E29	Commodity Code [7]			
+Spares	CAMP	Data	F29	Weight (kg) [7]			
+Spares	CAMP	Data	G29	Value [7]			
+Spares	CAMP	Data	H29	Totals [7]			
+Spares	CAMP	Data	B30	Description [8]			
+Spares	CAMP	Data	C30	Part No. [8]			
+Spares	CAMP	Data	D30	Quantity [8]			
+Spares	CAMP	Data	E30	Commodity Code [8]			
+Spares	CAMP	Data	F30	Weight (kg) [8]			
+Spares	CAMP	Data	G30	Value [8]			
+Spares	CAMP	Data	H30	Totals [8]			
+Spares	CAMP	Data	B31	Description [9]			
+Spares	CAMP	Data	C31	Part No. [9]			
+Spares	CAMP	Data	D31	Quantity [9]			
+Spares	CAMP	Data	E31	Commodity Code [9]			
+Spares	CAMP	Data	F31	Weight (kg) [9]			
+Spares	CAMP	Data	G31	Value [9]			
+Spares	CAMP	Data	H31	Totals [9]			
+Spares	CAMP	Data	B32	Description [10]			
+Spares	CAMP	Data	C32	Part No. [10]			
+Spares	CAMP	Data	D32	Quantity [10]			
+Spares	CAMP	Data	E32	Commodity Code [10]			
+Spares	CAMP	Data	F32	Weight (kg) [10]			
+Spares	CAMP	Data	G32	Value [10]			
+Spares	CAMP	Data	H32	Totals [10]			
+Spares	CAMP	Data	H181	Freight			
+Spares	CAMP	Data	H182	Packing			
+Spares	CAMP	Data	H183	Grand Total			
+Spares	CAMP	Data	E185	Currency			
+Spares	CAMP	Data	E186	Net			
+Spares	CAMP	Data	E187	VAT			
+Spares	CAMP	Data	E188	Gross			
+Spares	CAMP	Data	C190	Contact Name at Company			
+Spares	CAMP	Data	C192	Purchase Order Number			
+Spares	CAMP	Data	C194	General Text			

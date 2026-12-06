@@ -1,0 +1,118 @@
+Sablon	Tip	Foaie	Celula	Nume	Valoare exemplu	Sistem	Observatii
+PPT	SABLON	Einzelbeauftragung		PPT		PT	livrat cu Robot SAP v3.10: formularul PPT (foaia Einzelbeauftragung), cu pasii sistemului PT
+PPT	CAMP	Einzelbeauftragung	B2	Einzelbeauftragung an GS/OBC			
+PPT	CAMP	Einzelbeauftragung	G8	Belegart (Rechnung / Gutschrift)			
+PPT	CAMP	Einzelbeauftragung	N8	Dok.Währung			
+PPT	CAMP	Einzelbeauftragung	G10	Kunde (Intercompany/Dritte)			
+PPT	CAMP	Einzelbeauftragung	G12	Kundesitz (Inland/Ausland)			
+PPT	CAMP	Einzelbeauftragung	N12	Referenz			
+PPT	CAMP	Einzelbeauftragung	G20	Detaillierte Leistungsbeschreibung			
+PPT	CAMP	Einzelbeauftragung	G24	Leistungszeitraum bzw -datum			
+PPT	CAMP	Einzelbeauftragung	G26	Art der Serviceleistung			
+PPT	CAMP	Einzelbeauftragung	H27	Auftragsart			
+PPT	CAMP	Einzelbeauftragung	L27	Auftragsgrund			
+PPT	CAMP	Einzelbeauftragung	H29	Kontenfindung			
+PPT	CAMP	Einzelbeauftragung	H31	LZB-Kennzeichen (1)			
+PPT	CAMP	Einzelbeauftragung	C35	Pos. [1]			
+PPT	CAMP	Einzelbeauftragung	D35	SNR-Nr. [1]			
+PPT	CAMP	Einzelbeauftragung	G35	Menge [1]			
+PPT	CAMP	Einzelbeauftragung	H35	Preis pro ME [1]			
+PPT	CAMP	Einzelbeauftragung	I35	Sender-CO-Objekt in der GmbH (3) [1]			
+PPT	CAMP	Einzelbeauftragung	J35	Sender-CO-Objekt in der GmbH (3) [1] J35			
+PPT	CAMP	Einzelbeauftragung	K35	Empfänger CO-Objekt (beim Kunden) [1]			
+PPT	CAMP	Einzelbeauftragung	M35	Beschreibung der Position [1]			
+PPT	CAMP	Einzelbeauftragung	O35	Gesamtbetrag [1]			
+PPT	CAMP	Einzelbeauftragung	C36	Pos. [2]			
+PPT	CAMP	Einzelbeauftragung	D36	SNR-Nr. [2]			
+PPT	CAMP	Einzelbeauftragung	G36	Menge [2]			
+PPT	CAMP	Einzelbeauftragung	H36	Preis pro ME [2]			
+PPT	CAMP	Einzelbeauftragung	I36	Sender-CO-Objekt in der GmbH (3) [2]			
+PPT	CAMP	Einzelbeauftragung	J36	Sender-CO-Objekt in der GmbH (3) [2] J36			
+PPT	CAMP	Einzelbeauftragung	K36	Empfänger CO-Objekt (beim Kunden) [2]			
+PPT	CAMP	Einzelbeauftragung	M36	Beschreibung der Position [2]			
+PPT	CAMP	Einzelbeauftragung	O36	Gesamtbetrag [2]			
+PPT	CAMP	Einzelbeauftragung	C37	Pos. [3]			
+PPT	CAMP	Einzelbeauftragung	D37	SNR-Nr. [3]			
+PPT	CAMP	Einzelbeauftragung	G37	Menge [3]			
+PPT	CAMP	Einzelbeauftragung	H37	Preis pro ME [3]			
+PPT	CAMP	Einzelbeauftragung	I37	Sender-CO-Objekt in der GmbH (3) [3]			
+PPT	CAMP	Einzelbeauftragung	J37	Sender-CO-Objekt in der GmbH (3) [3] J37			
+PPT	CAMP	Einzelbeauftragung	K37	Empfänger CO-Objekt (beim Kunden) [3]			
+PPT	CAMP	Einzelbeauftragung	M37	Beschreibung der Position [3]			
+PPT	CAMP	Einzelbeauftragung	O37	Gesamtbetrag [3]			
+PPT	CAMP	Einzelbeauftragung	M38	M38			
+PPT	CAMP	Einzelbeauftragung	O38	O38			
+PPT	CAMP	Einzelbeauftragung	H44	Ansprechpartner (Abteilung/Person)			
+PPT	CAMP	Einzelbeauftragung	K46	Verkaufsorganisation			
+PPT	CAMP	Einzelbeauftragung	K47	Werk/Organisation			
+PPT	CAMP	Einzelbeauftragung	K48	Werk Warenlieferungen (nur für Korrekturen von			
+PPT	CAMP	Einzelbeauftragung	H53	Kontinent			
+PPT	CAMP	Einzelbeauftragung	J53	Land			
+PPT	CAMP	Einzelbeauftragung	L53	Stadt			
+PPT	CAMP	Einzelbeauftragung	N53	Kunde			
+PPT	CAMP	Einzelbeauftragung	H56	Auftraggeber (AG)			
+PPT	CAMP	Einzelbeauftragung	H57	(="Hauptsitz" der Empfänger)			
+PPT	CAMP	Einzelbeauftragung	D58	AG-Nr			
+PPT	CAMP	Einzelbeauftragung	H58	H58			
+PPT	CAMP	Einzelbeauftragung	H64	Umsatzsteuer-Id.Nr			
+PPT	CAMP	Einzelbeauftragung	D65	D65			
+PPT	CAMP	Einzelbeauftragung	H68	Name/Abteilung Leistungsempfänger			
+PPT	CAMP	Einzelbeauftragung	H75	Vertragsnummer			
+PPT	CAMP	Einzelbeauftragung	K82	Interner Beleg (Druck und Sendung des Belegs an			
+PPT	CAMP	Einzelbeauftragung	C87	Mitteilung an GS/OBC für die Verrechnung (wird			
+PPT	CAMP	Einzelbeauftragung	G90	Version			
+PPT	ETICHETA	Einzelbeauftragung	R1	Anweisung und Erläuterungen zum Formular			
+PPT	ETICHETA	Einzelbeauftragung	I3	Felder in rot sind Pfichtangaben			
+PPT	ETICHETA	Einzelbeauftragung	C6	Gegenstand des Verrechnungsauftrags			
+PPT	ETICHETA	Einzelbeauftragung	C8	Belegart (Rechnung / Gutschrift)			
+PPT	ETICHETA	Einzelbeauftragung	M8	Dok.Währung			
+PPT	ETICHETA	Einzelbeauftragung	C10	Kunde (Intercompany/Dritte)			
+PPT	ETICHETA	Einzelbeauftragung	C12	Kundesitz (Inland/Ausland)			
+PPT	ETICHETA	Einzelbeauftragung	M12	Referenz:			
+PPT	ETICHETA	Einzelbeauftragung	G15	PTDE_PPT			
+PPT	ETICHETA	Einzelbeauftragung	C20	Detaillierte Leistungsbeschreibung			
+PPT	ETICHETA	Einzelbeauftragung	C21	Text wird auf Beleg übernommen			
+PPT	ETICHETA	Einzelbeauftragung	C22	Bitte Sprache beachten			
+PPT	ETICHETA	Einzelbeauftragung	C24	Leistungszeitraum bzw -datum			
+PPT	ETICHETA	Einzelbeauftragung	C26	Art der Serviceleistung			
+PPT	ETICHETA	Einzelbeauftragung	G27	Auftragsart:			
+PPT	ETICHETA	Einzelbeauftragung	K27	Auftragsgrund:			
+PPT	ETICHETA	Einzelbeauftragung	G29	Kontenfindung:			
+PPT	ETICHETA	Einzelbeauftragung	C31	LZB-Kennzeichen (1)			
+PPT	ETICHETA	Einzelbeauftragung	H32	(1) nur notwendig für Verrechnung außerhalb Deutschlands			
+PPT	ETICHETA	Einzelbeauftragung	C33	Zu verrechnende Positionen			
+PPT	ETICHETA	Einzelbeauftragung	C34	Pos.			
+PPT	ETICHETA	Einzelbeauftragung	D34	SNR-Nr.			
+PPT	ETICHETA	Einzelbeauftragung	G34	Menge			
+PPT	ETICHETA	Einzelbeauftragung	H34	Preis pro ME			
+PPT	ETICHETA	Einzelbeauftragung	I34	Sender-CO-Objekt in der GmbH (3)			
+PPT	ETICHETA	Einzelbeauftragung	K34	Empfänger CO-Objekt (beim Kunden)			
+PPT	ETICHETA	Einzelbeauftragung	M34	Beschreibung der Position			
+PPT	ETICHETA	Einzelbeauftragung	O34	Gesamtbetrag			
+PPT	ETICHETA	Einzelbeauftragung	C39	Buchung auf Kostenträger (z.B. KST) ist nur bei Kontierung mit Sachkonto GK-Weiterverrechnung mit CO-Objekt möglich			
+PPT	ETICHETA	Einzelbeauftragung	C44	Ansprechpartner (Abteilung/Person)			
+PPT	ETICHETA	Einzelbeauftragung	C45	Name/Abt. werden auf Beleg übernommen			
+PPT	ETICHETA	Einzelbeauftragung	C46	Organisatorische Zugehörigkeit Verrechnungseinheit			
+PPT	ETICHETA	Einzelbeauftragung	J46	Verkaufsorganisation:			
+PPT	ETICHETA	Einzelbeauftragung	J47	Werk/Organisation:			
+PPT	ETICHETA	Einzelbeauftragung	J48	Werk Warenlieferungen (nur für Korrekturen von Warenrechnung):			
+PPT	ETICHETA	Einzelbeauftragung	H52	Kontinent			
+PPT	ETICHETA	Einzelbeauftragung	J52	Land			
+PPT	ETICHETA	Einzelbeauftragung	L52	Stadt			
+PPT	ETICHETA	Einzelbeauftragung	N52	Kunde			
+PPT	ETICHETA	Einzelbeauftragung	C53	Standort des Leistungsempfängers:			
+PPT	ETICHETA	Einzelbeauftragung	C56	Auftraggeber (AG)			
+PPT	ETICHETA	Einzelbeauftragung	C57	(="Hauptsitz" der Empfänger)			
+PPT	ETICHETA	Einzelbeauftragung	C58	AG-Nr:			
+PPT	ETICHETA	Einzelbeauftragung	C64	Umsatzsteuer-Id.Nr			
+PPT	ETICHETA	Einzelbeauftragung	C68	Name/Abteilung Leistungsempfänger			
+PPT	ETICHETA	Einzelbeauftragung	C69	Name/Abt. werden auf Beleg übernommen			
+PPT	ETICHETA	Einzelbeauftragung	C72	Vertragliche Grundlage der Verrechnung (Text/Referenz wird in Beleg übernommen)			
+PPT	ETICHETA	Einzelbeauftragung	C73	Mindestens eine Grundlage muss angegeben werden - Unterlagen zur Kostenübernahme sind beizufügen			
+PPT	ETICHETA	Einzelbeauftragung	C75	Vertragsnummer			
+PPT	ETICHETA	Einzelbeauftragung	C76	Bezeichung des Vertrags			
+PPT	ETICHETA	Einzelbeauftragung	C77	Kostenübernahmeerklärung			
+PPT	ETICHETA	Einzelbeauftragung	C78	email Bestätigung			
+PPT	ETICHETA	Einzelbeauftragung	C79	Bestellnummer			
+PPT	ETICHETA	Einzelbeauftragung	C82	Interner Beleg (Druck und Sendung des Belegs an den Kunden unterdrücken)			
+PPT	ETICHETA	Einzelbeauftragung	C90	Version			

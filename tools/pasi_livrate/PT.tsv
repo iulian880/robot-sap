@@ -1,0 +1,92 @@
+Nr	Activ	Bloc	Fereastra	Titlu contine	Actiune	Valoare	Creeaza	Timeout sec	Observatii
+1	DA	VA01	SAP	SAP Easy Access	TASTE	CTRL+/			Cursorul in caseta de comanda. Tu ai scris va01 direct: merge doar daca cursorul era deja acolo.
+2	DA	VA01	SAP	SAP Easy Access	TEXT	/nVA01			Tranzactia (robotul o lipeste cu Ctrl+V dupa CTRL+/). /n merge din orice ecran.
+3	DA	VA01	SAP	SAP Easy Access	TASTE	ENTER			
+4	DA	VA01	SAP	Create Sales Order	TEXT	{F:Auftragsart|INLOCUIESTE:ZLAW=ZLA3}		30	Order Type (ZLA3). Ecranul se deschide cu cursorul aici si valoarea veche selectata. 4 litere = campul plin: SAP sare singur in Sales Organization (Automatic TAB, cum e la tine). Formularele cu Auftragsart ZLAW (de ex. W04) se fac cu ZLA3.
+5	DA	VA01	SAP	Create Sales Order	TASTE	URMATORUL CTRL+A			URMATORUL: SAP a sarit singur in Sales Organization; TAB doar daca lista de istoric l-a oprit. CTRL+A selecteaza ce a ramas acolo de la comanda anterioara (SAP tine minte 0060/20/EW), ca valoarea noua sa o inlocuiasca.
+6	DA	VA01	SAP	Create Sales Order	TEXT	{F:Verkaufsorganisation|PRIMUL}			Sales Organization = primul cuvant din Verkaufsorganisation. Campul plin: sare in Distribution Channel.
+7	DA	VA01	SAP	Create Sales Order	TASTE	URMATORUL CTRL+A			Ca la pasul 21.
+8	DA	VA01	SAP	Create Sales Order	TEXT	20			Distribution Channel (fix, nu e in formular). Campul plin: sare in Division.
+9	DA	VA01	SAP	Create Sales Order	TASTE	URMATORUL CTRL+A			Ca la pasul 21.
+10	DA	VA01	SAP	Create Sales Order	TEXT	EW			Division (fix).
+11	DA	VA01	SAP	Create Sales Order	TASTE	ENTER			
+12	DA	VA01	SAP	: Overview	TEXT	{F:AG-Nr}||{F:Kunde|PARANTEZE}||{F:Auftraggeber (AG)|PARANTEZE}		30	Sold-To Party (cursorul e deja aici) = numarul clientului. Robotul il ia din AG-Nr (D58); daca e gol, din paranteza de la Kunde (N53) sau de la Auftraggeber (AG) (H56). Unele formulare il au doar in AG-Nr (Auftraggeber fara paranteza), altele doar in paranteza de la Auftraggeber.
+13	DA	VA01	SAP	: Overview	TASTE	ENTER			Valideaza numarul Sold-To Party.
+14	DA	VA01	SAP	: Overview	ASTEAPTA_SCHIMBARE	1500|0|Partner selection		60	Asteapta validarea clientului sau Partner selection. Daca SAP nu raspunde in 60 s, opreste aici.
+15	DA	VA01	POPUP	Partner selection	TASTE_DACA_APARE	ENTER		5	Pastreaza partenerul propus (bifat). Popup-ul apare doar la clientii cu mai multi Ship-to: robotul il asteapta cel mult 5 s; daca nu apare, sare peste pas.
+16	DA	VA01	SAP	: Overview	TASTE	CTRL+TAB*4 TAB*7			Sold-To > buton > eticheta Ship-To > Ship-To > eticheta PO > Purch. Order No. (etichetele subliniate si butoanele sunt si ele opriri de TAB; numarat pe capturi).
+17	DA	VA01	SAP	: Overview	TEXT	{F:Vertragsnummer|DOAR_PO}||{F:Vertragsnummer|PO_VANZARE_PT}||{F:Vertragsnummer|REFERINTA_PT}||{F:Empfänger CO-Objekt (beim Kunden) [1]|FARA_PO}||{F:Auftragsart+Auftragsgrund|PO_OPTIONAL_PT}			Purch. Order No.: PO-ul din Vertragsnummer (H75) cand acolo scrie PO... (de ex. in W04: PO lipit de numar), la ZLA8 / SAN si din "PurchaseOrderNr.'8380000001; ..." (v3.74); la ZLA7 / SWP (v4.11), in locul PO-ului, referinta din Vertragsnummer (H75), de ex. 'L-100001 -> L-100001 (fara apostroful din fata, cel mult 34 de caractere); altfel Empfänger CO-Objekt (beim Kunden) (K35). Fara "PO" in fata ("PO 12345678" -> 12345678); un numar ramane numar (fara separatori). Fara PO sau referinta clientului, campul ramane gol pentru vanzari ZLA8 cu motiv SAN. Pentru celelalte fluxuri PT (v3.95) robotul afiseaza un avertisment: Da sau niciun clic in 60 s = campul ramane gol si facturarea continua; Nu = oprire inainte de SAP.
+18	DA	VA01	SAP	: Overview	TASTE	TAB*3 ENTER			eticheta PO Date > PO Date > butonul de antet (primul din dreapta lui PO Date); ENTER il apasa: apare Partner selection, apoi Header Data.
+19	DA	VA01	SAP	Header Data	TASTE	DOWN*4 F4		30	Din Document Date: Sales Office, Sales Group, Version, Order Reason; F4 deschide lista. (Tu ai mai apasat 4 inainte de F4: nu facea nimic.)
+20	DA	VA01	SAP	Header Data	TEXT	{F:Auftragsgrund|INLOCUIESTE:S30=SGK}			Scrie SGK in lista deschisa: sare la 'SGK Overhead costs debit' (confirmat de mana). Robotul trimite literele ca text, nu ca taste: daca in Test lista nu sare la SGK, pune aici Actiune TASTE si Valoare: S G K. Formularele cu Auftragsgrund S30 (de ex. W04) se fac cu SGK.
+21	DA	VA01	SAP	Header Data	TASTE	ENTER			Alege intrarea din lista.
+22	DA	VA01	SAP	Header Data	TASTE	CTRL+TAB CTRL+A			Moneda (v3.10): din grupul cu Order Reason, CTRL+TAB = grupul Pricing and Statistics, primul camp Doc. Currency (vazut in Invata SAP UI). CTRL+A selecteaza moneda propusa de SAP (la unii clienti USD). De verificat o data in Test cu poze.
+23	DA	VA01	SAP	Header Data	TEXT	{F:Dok.Währung}			Doc. Currency = Dok.Waehrung din formular (N8, de ex. EUR): la W04 SAP propune USD, robotul scrie EUR. La ceilalti clienti e deja EUR (nu se schimba nimic).
+24	DA	VA01	-		ASTEAPTA_LISTA	1500			Dupa EUR, SAP deschide singur lista de istoric de sub camp (mini-fereastra de selectie, nu e popup). Robotul o asteapta sa apara (cel mult 1,5 s), altfel tastele pasului urmator ajung inaintea ei si SAP le ia ca pe un ENTER (confirmat de tine). Daca lista nu apare, merge mai departe.
+25	DA	VA01	SAP	Header Data	TASTE	CTRL+TAB*5 RIGHT*5 ENTER			CTRL+TAB*5: din grupul Pricing and Statistics (moneda) la randul de taburi (confirmat de tine in SAP). RIGHT*5: Sales > Account assignment; ENTER il deschide. Daca moneda s-a schimbat, apare popup-ul Information (pasul urmator).
+26	DA	VA01	POPUP	Information	TASTE_DACA_APARE	ENTER		3	Popup-ul de moneda (Information): apare doar cand moneda din template e alta decat cea propusa de SAP (de ex. W04: USD -> EUR), imediat dupa ENTER-ul de la pasul de dinainte; ENTER il confirma. Robotul il asteapta 3 s: daca nu apare, merge mai departe.
+27	DA	Centru cost	-		DACA	{F:Sender-CO-Objekt in der GmbH (3) [1] J35|CENTRU_ANTET_PT}			Blocul Centru cost ruleaza cand centrul din J35 este completat si comanda nu este ZLA8 cu motiv SAN, ZLA3 cu SRD sau ZLA7 cu SSU. Pentru ZLA8 / SAN, robotul scrie centrul de cost doar in textul facturii. La ZLA3 / SRD si ZLA7 / SSU SAP nu cere centru de cost (v3.95): blocul se sare.
+28	DA	Centru cost	SAP	Header Data	TASTE	CTRL+TAB TAB			Te duce unde trebuie in account assignment sa pui centrul de cost
+29	DA	Centru cost	SAP	Header Data	TEXT	{F:Sender-CO-Objekt in der GmbH (3) [1] J35}		30	Copy - Paste la centrul de cost
+30	DA	Centru cost	SAP	Header Data	TASTE	ENTER			
+31	DA	Centru cost	POPUP	Cost center	TEXT	{F:Sender-CO-Objekt in der GmbH (3) [1] J35}		30	Copy - Paste la centrul de cost
+32	DA	Centru cost	POPUP	Cost center	TASTE	ENTER			
+33	DA	VA01	SAP	Header Data	TASTE	F3			Pas nou: completeaza Valoare
+34	DA	VA01	SAP	: Overview	TASTE	CTRL+TAB*5 TAB*2 CTRL+A		30	CTRL+TAB*5: Material > ... > tabul Item overview (numarat pe capturi); TAB*2: Billing Date, Serv.rendered (pana in v3.10 TAB*3 trecea peste el, la Billing block). CTRL+A selecteaza ce e in camp.
+35	DA	VA01	SAP	: Overview	TEXT	{F:Leistungszeitraum bzw -datum|dd.mm.yyyy}			Serv.rendered = Leistungszeitraum bzw -datum (G24) ca data zz.ll.aaaa (in Excel se vede luna-zi-an; uneori e =TODAY()). 10 caractere = campul plin.
+36	DA	VA01	SAP	: Overview	TASTE	URMATORUL F4			URMATORUL: data a umplut campul, SAP a sarit singur in Billing block (TAB doar daca lista de istoric l-a oprit); F4 deschide lista Billing block, ca inainte.
+37	DA	VA01	SAP	: Overview	TASTE	DOWN*4 ENTER			Din '09 Check Debit Memo' (implicit la ZLA3), 4 x jos = randul gol de la sfarsitul listei: scoate blocarea la facturare. Daca se schimba blocarea implicita, se schimba si numarul.
+38	DA	VA01	SAP	: Overview	TASTE	CTRL+TAB*2 TAB			Billing block > butonul de setari al tabelului > celula Item, randul 1 > Material.
+39	DA	VA01	SAP	: Overview	ASTEAPTA_SCHIMBARE	800|3000		60	Asteapta cat lucreaza SAP dupa ENTER (titlul nu se schimba).
+40	DA	VA01	SAP	: Overview	TEXT	{F:SNR-Nr. [1]|FARA_PARANTEZE}||{F:SNR-Nr. [1]}			Material. Cand formularul are un cod in paranteza (de ex. "F01S7700A3 (MAE)"), se scrie doar numarul; fara paranteza, valoarea intreaga (a doua varianta).
+41	DA	VA01	SAP	: Overview	ASTEAPTA_SCHIMBARE	800|3000		60	Asteapta cat lucreaza SAP dupa ENTER (titlul nu se schimba).
+42	DA	VA01	SAP	: Overview	TASTE	TAB			
+43	DA	VA01	SAP	: Overview	TEXT	{F:Menge [1]|0,##}			Target quantity.
+44	DA	VA01	SAP	: Overview	TASTE	TAB*7			Uo, ItCa, Plant, D, WBS Element, Profit Center, Description.
+45	DA	VA01	SAP	: Overview	TEXT	{F:Beschreibung der Position [1]|STANGA:40}			Description: in SAP are cel mult 40 de caractere. Robotul scrie primele 40 (ca la Ctrl+V); fara limita, cu saltul automat al SAP, restul textului ar ajunge in campul urmator.
+46	DA	VA01	SAP	: Overview	TASTE	ENTER			SAP verifica pozitia (~1,3 s). Mesaj normal jos: 'Mandatory condition ZR03 is missing' - se rezolva la Conditions.
+47	DA	VA01	SAP	: Overview	ASTEAPTA_SCHIMBARE	500|2000		30	
+48	DA	VA01	POPUP	Information	TASTE_DACA_APARE	ENTER		3	Popup-ul de taxe (Information, 'Taxes have been re-determined'): apare doar la unele formulare (de ex. clientii din UK), dupa ENTER-ul de dupa descrierea pozitiei. ENTER il inchide. Robotul il asteapta 3 s: daca nu apare, merge mai departe.
+49	DA	VA01	SAP	: Overview	TASTE	UP F2			Dupa ultima pozitie, cursorul este pe randul liber. UP pentru fiecare material din formular, apoi F2 pe prima pozitie. Pasii de material si detalii se repeta in rulare pentru formularul PT manual.
+50	DA	VA01	SAP	Item Data	TASTE	CTRL+TAB*5 RIGHT*2 ENTER		30	Prima pozitie porneste din Sales A, a doua din Texts, iar de la a treia planul ruleaza CTRL+TAB*6 LEFT*2 din Conditions si apoi LEFT ENTER spre Shipping.
+51	DA	VA01	SAP	Item Data	TASTE	TAB*2 DOWN*2			Tabul Shipping > eticheta Ship-To > Unloading Point > Department > Plant. (Un DOWN pe eticheta nu facea nimic.)
+52	DA	VA01	SAP	Item Data	TEXT	{F:Werk/Organisation|PRIMUL}			Plant = primul cuvant din 'Werk/Organisation'. Campul plin: SAP trece la campul vecin, in acelasi grup.
+53	DA	VA01	SAP	Item Data	ASTEAPTA_SCHIMBARE	500|2000		30	
+54	DA	VA01	SAP	Item Data	TASTE	CTRL+TAB*7			Din grupul Shipping (Plant) la randul de taburi (numarat pe capturi): focusul e pe tabul Shipping. (Pana la v3.10 era un singur pas cu RIGHT*2 ENTER; s-a impartit ca blocul SCB sa se intoarca tot aici.)
+55	DA	SCB	-		DACA	{F:LZB-Kennzeichen (1)|SCB_PT}			Blocul SCB ruleaza doar la formularele care au SCB indicator (LZB-Kennzeichen, H31; de ex. W04: "555 - Engineering services"). Gol = robotul sare pasii urmatori din blocul SCB. La ZLA3 cu SRD (v4.06) SAP pune singur SCB Ind. (549) si Reason for Pmnt: blocul se sare si Conditions il deschide blocul Fara SCB. La fel cand Kundesitz (G12) e Inland (v4.08: SCB Ind. e doar pentru facturarea in afara Germaniei, in SAP e gri) si la clientul 763144 cu ZLA3 / SGK (v4.07). Il poti sari si din Panou (butonul SCB).
+56	DA	SCB	SAP	Item Data	TASTE	RIGHT*10 ENTER			De pe tabul Shipping la Additional data B (Shipping > Billing Document > Conditions > Account assignment > Partners > Texts > Order Data > Status > Structure > Additional data A > Additional data B); ENTER il deschide. De verificat o data in Test cu poze.
+57	DA	SCB	SAP	Item Data	ASTEAPTA_SCHIMBARE	500|2000		30	
+58	DA	SCB	SAP	Item Data	TASTE	TAB*2 CTRL+A			Focusul ramane pe tab (ca la Shipping): TAB = Bewilligungsort (grupul GTS), TAB = SCB Ind. (grupul Z4-Reporting, vazut in Invata SAP UI). De verificat o data in Test cu poze.
+59	DA	SCB	SAP	Item Data	TEXT	{F:LZB-Kennzeichen (1)|SCB_PT}			SCB Ind. = codul de 3 cifre din LZB-Kennzeichen (1) (SCB_PT, ca COD:3; "Empty" nu e SCB): "555 - Engineering services" -> 555.
+60	DA	SCB	SAP	Item Data	TASTE	URMATORUL SHIFT+TAB CTRL+TAB*7 LEFT*8 ENTER			Intoarcerea porneste mereu din SCB Ind.: URMATORUL duce sigur in campul urmator (SAP sare singur dupa 555, doar daca lista de istoric nu l-a oprit), SHIFT+TAB inapoi in SCB Ind. Apoi CTRL+TAB*7 la randul de taburi, LEFT*8 pe tabul Conditions, ENTER il deschide (verificat de tine in v3.15). Fara SCB, Conditions il deschide blocul Fara SCB. Merge doar cand Reason for Pmnt e camp de scris: la ZLA3 / SRD e doar afisat, SAP sare dupa SCB Ind. in Bewilligungsort si tastele ajung in alt loc (de aceea blocul SCB se sare acolo, v4.06).
+61	DA	SCB	SAP	Item Data	ASTEAPTA_SCHIMBARE	500|2000|MIN:10000|FARA_SCB:VA01			v4.12: dupa ENTER pe Conditions ecranul trebuie sa se schimbe mult (un tab nou: zeci de mii de pixeli; tabul Additional data B s-a deschis cu ~50000). Mai putin de 10000 px = Conditions nu s-a deschis: SCB Ind. e gri in SAP la aceasta comanda (AFC0008280, AFC0008292: tastele de intoarcere n-au mers, iar ZR03 si textul au ajuns in Bewilligungsort). Atunci robotul iese din comanda fara salvare (/n) si o reia de la pasul 1 al blocului VA01, fara SCB (blocul Fara SCB deschide Conditions). O singura data pe tichet.
+62	DA	Fara SCB	-		DACA	{F:LZB-Kennzeichen (1)|FARA_SCB_PT}			Blocul Fara SCB ruleaza doar cand blocul SCB nu ruleaza (FARA_SCB_PT = DA cand LZB-Kennzeichen nu incepe cu un cod de 3 cifre, gol sau "Empty", la ZLA3 cu SRD, unde SAP pune singur SCB Ind., cand Kundesitz e Inland si la clientul 763144 cu ZLA3 / SGK). Cu SCB, blocul SCB a deschis deja Conditions si pasul urmator se sare.
+63	DA	Fara SCB	SAP	Item Data	TASTE	RIGHT*2 ENTER			Fara SCB: de pe tabul Shipping (pasul 68) la Conditions; ENTER il deschide. Cursorul ajunge singur in coloana CnTy a unui rand nou.
+64	DA	VA01	SAP	Item Data	TEXT	{F:Auftragsart+Auftragsgrund|INLOCUIESTE:ZLA8 SAN=ZR02;*=ZR03}			Tipul de conditie de pret: ZR02 la Auftragsart ZLA8 cu Auftragsgrund SAN (v3.21), altfel ZR03. 4 litere = campul plin: SAP sare in Amount.
+65	DA	VA01	SAP	Item Data	TASTE	URMATORUL			In Amount: SAP a sarit singur; TAB doar daca lista de istoric l-a oprit.
+66	DA	VA01	SAP	Item Data	TEXT	{F:Preis pro ME [1]|0,##}			Amount.
+67	DA	VA01	SAP	Item Data	TASTE	ENTER			
+68	DA	VA01	SAP	Item Data	ASTEAPTA_SCHIMBARE	500|2000		30	
+69	DA	VA01	SAP	Item Data	TASTE	CTRL+TAB*5 RIGHT*3 ENTER			La randul de taburi (numarat pe capturi); Conditions > Texts; ENTER il deschide. Cursorul ajunge in editorul de text (Item note 1).
+70	DA	VA01	SAP	Item Data	ASTEAPTA_SCHIMBARE	500|2000|MIN:10000		30	v4.12: tabul Texts schimba ecranul cu sute de mii de pixeli; sub 10000 px tabul nu s-a deschis (tastele au ajuns in alt loc): robotul se opreste inainte de text si de salvare.
+71	DA	VA01	SAP	Item Data	TEXT	{F:Detaillierte Leistungsbeschreibung}{F:Empfänger CO-Objekt (beim Kunden) [1]+L35|RAND_NOU_DACA_LIPSESTE}{F:Sender-CO-Objekt in der GmbH (3) [1] J35|RAND_NOU_CENTRU_PT}{F:Vertragsnummer|RAND_NOU_PO_PT}			Primul rand = descrierea (SAP o rupe singur pe ecran). Daca K35 (Empfänger CO-Objekt) nu apare deja in descriere, vine pe un rand nou sub ea (atunci textul se lipeste cu Ctrl+V). +L35 = impreuna cu celula din dreapta: in W04 K35 = Kostenstelle si L35 = numarul, in celule diferite -> "Kostenstelle <numarul>"; in celelalte formulare K35:L35 e o singura celula si L35 e gol. La ZLA8 / SAN, centrul de cost din J35 se adauga pe un rand separat ca numar, de ex. 82501, daca nu apare deja. La sfarsit, Vertragsnummer (H75): la ZLA8 / SAN tot textul pe un rand nou (PO-ul si tichetul CS trebuie sa fie acolo, altfel robotul se opreste inainte de SAP); la celelalte combinatii doar PO-ul, ca "PO <numar>", cand acolo scrie PO... (de ex. W04) si numarul nu e deja in descriere sau in randul cu K35, altfel nimic.
+72	DA	VA01	SAP	Item Data	TASTE	ENTER*2			In editor ENTER = rand nou; de doua ori = un rand gol. (SHIFT+ENTER-ul tau nu facea nimic.)
+73	DA	VA01	SAP	Item Data	TEXT	Our contact:			Text fix.
+74	DA	VA01	SAP	Item Data	TASTE	ENTER			
+75	DA	VA01	SAP	Item Data	TEXT	{F:Name/Abteilung Leistungsempfänger}			
+76	DA	VA01	SAP	Item Data	TASTE	ENTER			
+77	DA	VA01	SAP	Item Data	TEXT	In case of questions, your contact:			Text fix al facturii, doar pe prima pozitie.
+78	DA	VA01	SAP	Item Data	TASTE	ENTER			
+79	DA	VA01	SAP	Item Data	TEXT	{F:Ansprechpartner (Abteilung/Person)}			
+80	DA	VA01	SAP	Item Data	TASTE	CTRL+TAB			Iese din editor, ca Alt+S de la pasul urmator sa ajunga la meniu.
+81	DA	VA01	SAP	Item Data	TASTE	ALT+S B	COMANDA		Meniul Sales document > Billing (litere subliniate S si B): salveaza comanda si deschide facturarea pentru ea. Tu ai facut-o cu mouse-ul. In modul Test robotul se opreste inainte.
+82	DA	VF01	SAP	Overview of Billing Items	CONFIRMA_COMANDA			120	Aparitia facturarii confirma ca SAP a salvat comanda.
+83	DA	VF01	SAP	Overview of Billing Items	TASTE	CTRL+S	FACTURA	120	Salveaza factura (tu: click pe discheta). In modul Test robotul se opreste inainte.
+84	DA	VF01	SAP	Create Billing Document	ASTEAPTA			120	Asteapta sa termine salvarea: ecranul de start VF01, cu 'Document ... has been saved' jos.
+85	DA	VF02	SAP	Create Billing Document	TASTE	CTRL+/			Numarul facturii: in VF02 SAP il propune singur.
+86	DA	VF02	SAP	Create Billing Document	TEXT	/nVF02			
+87	DA	VF02	SAP	Create Billing Document	TASTE	ENTER			
+88	DA	VF02	SAP	Change Billing Document	CITESTE	FACTURA		30	Ctrl+A, Ctrl+C pe numarul propus de SAP (cum ai facut tu) si il scrie in Rezultate. Daca nu-l poate citi, noteaza in Log si merge mai departe.
+89	DA	VA03	SAP	Change Billing Document	TASTE	CTRL+TAB*3 TAB*9 ENTER			Acest pas da release to accounting documentului creat
+90	DA	Tichet inchidere	-		TICHET_INCHIDE	{FACTURI}			Process tickets mode: inchide tichetul deschis la inceput (Resolved, Solved) cu facturile citite: Invoice Numbers, comentariul (de doua ori), Resolution notes. In Test nu scrie nimic; in Real cere confirmare (Config ConfirmaTichet). In Process files mode blocul se sare.
+91	DA	VF02	SAP	SAP Easy Access	TASTE_PANA_LA	F3|4		30	Inapoi pana la SAP Easy Access, ca urmatoarea rulare sa porneasca de acolo.

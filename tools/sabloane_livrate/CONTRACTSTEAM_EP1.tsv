@@ -1,0 +1,40 @@
+Sablon	Tip	Foaie	Celula	Nume	Valoare exemplu	Sistem	Observatii
+ContractsTeam_EP1	SABLON	Invoice		ContractsTeam_EP1		EP1	livrat cu Robot SAP v3.96: VO Invoice Request Form al echipei Contracts Team (DCS for Boilers installed in UK / ROI), foaia Invoice; foaia Credit (credit note) se opreste inainte de SAP. Etichetele in B, valorile in C. Moneda din semnul sumelor Net / VAT / Gross (lira = GBP, euro = EUR), contul G/L dupa moneda (GBP 1222100065, EUR 1222100067). Fara PO: Any other details (C41) merge la Text in F-22 si la sfarsitul textului de corespondenta.
+ContractsTeam_EP1	ETICHETA	Invoice	B3	Invoice Number (finance only)			
+ContractsTeam_EP1	ETICHETA	Invoice	B5	Invoice Request Form			
+ContractsTeam_EP1	ETICHETA	Invoice	B8	Account Number: (if app.)			
+ContractsTeam_EP1	ETICHETA	Invoice	B11	Invoice To			
+ContractsTeam_EP1	ETICHETA	Invoice	B19	Contact Name/Reference No			
+ContractsTeam_EP1	ETICHETA	Invoice	B20	General Ledger Code			
+ContractsTeam_EP1	ETICHETA	Invoice	B21	Cost Centre			
+ContractsTeam_EP1	ETICHETA	Invoice	B24	Amount			
+ContractsTeam_EP1	ETICHETA	Invoice	B25	Net			
+ContractsTeam_EP1	ETICHETA	Invoice	B26	VAT (UK @ 20% ROI @ 23%)			
+ContractsTeam_EP1	ETICHETA	Invoice	B27	Gross			
+ContractsTeam_EP1	ETICHETA	Invoice	B30	Text/description to be entered on invoice			
+ContractsTeam_EP1	ETICHETA	Invoice	B36	DCS for Boilers installed in (enter yes in relevant box)			
+ContractsTeam_EP1	ETICHETA	Invoice	B37	UK			
+ContractsTeam_EP1	ETICHETA	Invoice	B38	ROI (S Ireland)			
+ContractsTeam_EP1	ETICHETA	Invoice	B41	Any other details starting with year:			
+ContractsTeam_EP1	ETICHETA	Invoice	B44	Invoice requested by			
+ContractsTeam_EP1	ETICHETA	Invoice	B46	Department			
+ContractsTeam_EP1	CAMP	Invoice	C3	Invoice Number			
+ContractsTeam_EP1	CAMP	Invoice	C8	Customer Number			
+ContractsTeam_EP1	CAMP	Invoice	C11	Invoice To			
+ContractsTeam_EP1	CAMP	Invoice	C19	Contact Name at Company			
+ContractsTeam_EP1	CAMP	Invoice	C20	General Ledger Code			
+ContractsTeam_EP1	CAMP	Invoice	C21	Cost Centre			
+ContractsTeam_EP1	CAMP	Invoice	C24	Currency			
+ContractsTeam_EP1	CAMP	Invoice	C25	Net			
+ContractsTeam_EP1	CAMP	Invoice	C26	VAT			
+ContractsTeam_EP1	CAMP	Invoice	C27	Gross			
+ContractsTeam_EP1	CAMP	Invoice	C30	Text Description [1]			
+ContractsTeam_EP1	CAMP	Invoice	C31	Text Description [2]			
+ContractsTeam_EP1	CAMP	Invoice	C32	Text Description [3]			
+ContractsTeam_EP1	CAMP	Invoice	C33	Text Description [4]			
+ContractsTeam_EP1	CAMP	Invoice	C34	Text Description [5]			
+ContractsTeam_EP1	CAMP	Invoice	C35	Text Description [6]			
+ContractsTeam_EP1	CAMP	Invoice	C37	UK			
+ContractsTeam_EP1	CAMP	Invoice	C38	ROI			
+ContractsTeam_EP1	CAMP	Invoice	C41	Any Other Details			
+ContractsTeam_EP1	CAMP	Invoice	C44	Invoice requested by			

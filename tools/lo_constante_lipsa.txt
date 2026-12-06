@@ -1,0 +1,9 @@
+# Constante Excel/Office care exista in Excel, dar pe care LibreOffice nu le cunoaste (LibreOffice 26.8.3: dintre
+# constantele vb/xl/mso folosite in vba/, doar acestea lipsesc). unocheck.py le declara intr-un modul al profilului
+# LibreOffice separat, doar pentru verificarea compilarii, ca modulele care le folosesc (ex. Tema) sa se compileze complet.
+# Format: nume = valoare (valoarea din Excel). Adauga un nume doar dupa ce ai verificat ca e o constanta Excel reala.
+msoAutoSizeNone = 0
+msoAlignCenter = 2
+vbObjectError = -2147221504
+msoBarPopup = 5
+msoControlButton = 1

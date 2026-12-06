@@ -1,0 +1,25 @@
+Sablon	Tip	Foaie	Celula	Nume	Valoare exemplu	Sistem	Observatii
+POE	SABLON	Request		POE		POE	livrat cu Robot SAP v3.28: template-ul POE 947W mass request (EBU..._POE_947W_Mass_Request_Template), cu pasii sistemului POE; robotul il incarca intreg in /RB04/YP3_CMR_DMR_N (foaia Basic Testcase)
+POE	ETICHETA	Request	C3	Document type ▼ Invoice / Credit note			
+POE	ETICHETA	Request	D3	Service type ▼ sets order type and order reason			
+POE	ETICHETA	Request	F3	Customer no. (sold-to)			
+POE	ETICHETA	Request	G3	Initial invoice no. credit notes only			
+POE	ETICHETA	Request	K3	Department sender ▼ empty = from sheet Contacts			
+POE	ETICHETA	Request	L3	Contractual basis ▼ e.g. PO, PO 87212629, contract			
+POE	ETICHETA	Request	M3	Customer PO number empty = the number after "PO" in L			
+POE	ETICHETA	Request	O3	Currency ▼ empty = GBP			
+POE	ETICHETA	Request	P3	Payment term empty = customer master			
+POE	ETICHETA	Request	Q3	Alt. tax classification 1 character			
+POE	ETICHETA	Request	R3	Cost center sender ▼ information for GS			
+POE	ETICHETA	Request	S3	VAT rate ▼ expected on the invoice			
+POE	ETICHETA	Request	T3	Send invoice via ▼ E-mail / Post			
+POE	ETICHETA	Request	U3	E-mail customer when the invoice goes by e-mail			
+POE	ETICHETA	Request	V3	Attachment ▼ yes = documents attached to the ticket			
+POE	ETICHETA	Request	X3	Material ▼ code | description			
+POE	ETICHETA	Request	Y3	Item description max. 25 characters			
+POE	ETICHETA	Request	Z3	Quantity			
+POE	ETICHETA	Request	AA3	Unit price			
+POE	ETICHETA	Request	AB3	Net amount quantity x unit price			
+POE	ETICHETA	Request	AE3	Order type | reason			
+POE	ETICHETA	Request	AF3	Item no. (upload)			
+POE	ETICHETA	Request	AG3	Group no. (upload)			

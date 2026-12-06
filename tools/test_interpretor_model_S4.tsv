@@ -1,0 +1,66 @@
+Nr	Activ	Bloc	Fereastra	Titlu contine	Actiune	Valoare	Creeaza	Timeout sec	Observatii
+1	DA	Incarcare fisier	SAP	SAP Easy Access	TASTE	CTRL+/			Cursorul ajunge in caseta de comanda
+2	DA	Incarcare fisier	SAP	SAP Easy Access	TEXT	/n/RB4R/SD_SO_CR			
+3	DA	Incarcare fisier	SAP	SAP Easy Access	TASTE	ENTER			
+4	DA	Incarcare fisier	SAP	Sales Document Creation Tool	TEXT	{CALE_FISIER}			Cursorul este deja pe File name
+5	DA	Incarcare fisier	SAP	Sales Document Creation Tool	TASTE	F8			Execute
+6	DA	Creare comenzi	SAP	Sales Order Creation Tool	TASTE	CTRL+TAB*2 TAB*3 ENTER	COMANDA	40	Butonul Create Sales Order (confirmat)
+7	DA	Creare comenzi	SAP	Sales Order Creation Tool	ASTEAPTA_SCHIMBARE	3000|10000		300	Inainte: PAUZA 10000 ms. Asteapta cat lucreaza SAP  |  Timp pentru crearea comenzilor. De calibrat
+8	DA	Export comenzi	SAP	Sales Order Creation Tool	TASTE	SHIFT+F10		40	Meniu contextual
+9	DA	Export comenzi	SAP	Sales Order Creation Tool	ASTEAPTA_SCHIMBARE	250|800		30	Inainte: PAUZA 800 ms. Asteapta cat lucreaza SAP
+10	DA	Export comenzi	SAP	Sales Order Creation Tool	TASTE	DOWN*9 ENTER			Spreadsheet
+11	DA	Export comenzi	POPUP	Export as	TEXT	{NUME_FISIER}_ORDERS_{STAMP}		10	Numele fisierului, in popup-ul SAP Export as
+12	DA	Export comenzi	POPUP	Export as	TASTE	TAB*2 ENTER			Export to...
+13	DA	Export comenzi	POPUP	Save As	TASTE	ENTER		30	Save
+14	DA	Export comenzi	-		EXPORT	{NUME_FISIER}_ORDERS_{STAMP};B;COMENZI;Customer			Citeste numerele de comanda din coloana B si clientul (prima coloana Customer = Sold-to), inchide exportul. Cu clientul, facturile din V.21 se pun in ordinea comenzilor (VF04 factureaza in ordinea client, apoi comanda).
+15	DA	Export comenzi	SAP	SAP Easy Access	TASTE_PANA_LA	F3|5		30	Inapoi cu F3 pana la SAP Easy Access (de obicei 3 apasari); un F3 pierdut se reapasa. Inlocuieste vechii pasi 15-20 (pauza 3 s + F3 F3 F3)
+16	DA	Facturare VF04	SAP	SAP Easy Access	TASTE	CTRL+/			Caseta de comanda
+17	DA	Facturare VF04	SAP	SAP Easy Access	TEXT	VF04			
+18	DA	Facturare VF04	SAP	SAP Easy Access	TASTE	ENTER			
+19	DA	Facturare VF04	SAP	Maintain Billing Due List	TASTE	CTRL+TAB*6 TAB*2 ENTER			Get Variant
+20	DA	Facturare VF04	POPUP	Find Variant	TASTE	ENTER			
+21	DA	Facturare VF04	SAP	Maintain Billing Due List	TASTE	TAB*7 ENTER			Selectie multipla SD Document
+22	DA	Facturare VF04	-		CLIPBOARD	{COMENZI}			Pune numerele de comanda in clipboard, fara nicio tasta
+23	DA	Facturare VF04	POPUP	Multiple Selection for SD Document	TASTE	CTRL+TAB TAB*7 ENTER			Butonul de incarcare din clipboard
+24	DA	Facturare VF04	POPUP	Multiple Selection for SD Document	ASTEAPTA_SCHIMBARE	400|800		30	Inainte: PAUZA 800 ms. Asteapta cat lucreaza SAP
+25	DA	Facturare VF04	POPUP	Multiple Selection for SD Document	TASTE	CTRL+TAB ENTER			
+26	DA	Facturare VF04	SAP	Maintain Billing Due List	TASTE	CTRL+TAB*5 ENTER			Display Billing List
+27	DA	Facturare VF04	SAP	Maintain Billing Due List	ASTEAPTA_SCHIMBARE	800|5000		120	Inainte: PAUZA 5000 ms. Asteapta cat lucreaza SAP  |  Titlul nu se schimba aici, deci astept pe timp. De calibrat
+28	DA	Facturare VF04	SAP	Maintain Billing Due List	TASTE	CTRL+TAB TAB*2 ENTER	FACTURA		Collective Billing Document
+29	DA	Facturare VF04	SAP	Maintain Billing Due List	ASTEAPTA_SCHIMBARE	3000|10000		300	Inainte: PAUZA 10000 ms. Asteapta cat lucreaza SAP  |  Timp pentru facturare. De calibrat
+30	DA	Facturare VF04	SAP	SAP Easy Access	TASTE_PANA_LA	F3|4		60	Inapoi cu F3 pana la SAP Easy Access (de obicei 2 apasari). Inlocuieste vechii pasi 35-37
+31	DA	Export facturi V.21	SAP	SAP Easy Access	TASTE	CTRL+/			Caseta de comanda
+32	DA	Export facturi V.21	SAP	SAP Easy Access	TEXT	V.21			
+33	DA	Export facturi V.21	SAP	SAP Easy Access	TASTE	ENTER			
+34	DA	Export facturi V.21	SAP	Log of Collective Run	TASTE	TAB*10			Campul de data
+35	DA	Export facturi V.21	SAP	Log of Collective Run	TEXT	{AZI}			DE CONFIRMAT: campul este gol inainte de lipire? - da
+36	DA	Export facturi V.21	SAP	Log of Collective Run	TASTE	CTRL+TAB*2 ENTER			
+37	DA	Export facturi V.21	SAP	Log of Collective Run	ASTEAPTA_SCHIMBARE	800|3000		120	Inainte: PAUZA 3000 ms. Asteapta cat lucreaza SAP  |  De calibrat
+38	DA	Export facturi V.21	SAP	Log of Collective Run	TASTE	DOWN*50 CTRL+TAB TAB*9 ENTER			Selecteaza ultimul VF04 run ca sa putem extrage prin excel numerele de facturi din el
+39	DA	Export facturi V.21	SAP	Log of Collective Run	ASTEAPTA_SCHIMBARE	800|3000		120	Inainte: PAUZA 3000 ms. Asteapta cat lucreaza SAP  |  De calibrat
+40	DA	Export facturi V.21	SAP	Log of Collective Run	TASTE	CTRL+TAB TAB*6 ENTER			Intra in selectorul de layout-uri
+41	DA	Export facturi V.21	POPUP	Choose Layout	ASTEAPTA_SCHIMBARE	250|800		30	Asteapta popup-ul Choose Layout (deschis de pasul 40) sa stea nemiscat
+42	DA	Export facturi V.21	POPUP	Choose Layout	TASTE	CTRL+TAB UP*1 ENTER			Selecteaza layout-ul potrivit: din lista, UP*1 de la layout-ul implicit (L1) la CFBOT, apoi Adopt
+43	DA	Export facturi V.21	SAP	Log of Collective Run	ASTEAPTA_SCHIMBARE	250|800		30	Inainte: PAUZA 800 ms. Asteapta cat lucreaza SAP
+44	DA	Export facturi V.21	SAP	Log of Collective Run	TASTE	SHIFT+F10			Meniu contextual
+45	DA	Export facturi V.21	SAP	Log of Collective Run	ASTEAPTA_SCHIMBARE	250|800		30	Inainte: PAUZA 800 ms. Asteapta cat lucreaza SAP
+46	DA	Export facturi V.21	SAP	Log of Collective Run	TASTE	DOWN*8 ENTER			Spreadsheet
+47	DA	Export facturi V.21	POPUP	Export as	TEXT	{NUME_FISIER}_INVOICES_{STAMP}		10	Numele fisierului, in popup-ul SAP Export as
+48	DA	Export facturi V.21	POPUP	Export as	TASTE	ENTER			Export to... (din notite: nume, Enter, Enter)
+49	DA	Export facturi V.21	POPUP	Save As	TASTE	ENTER		30	Save
+50	DA	Export facturi V.21	-		EXPORT	{NUME_FISIER}_INVOICES_{STAMP};B;FACTURI			DE CONFIRMAT: in ce coloana sunt numerele de factura?
+51	DA	Tichet inchidere	-		TICHET_INCHIDE	{FACTURI}			Process tickets mode: inchide tichetul deschis la inceput (Resolved, Solved) cu facturile citite, in ordinea comenzilor: Invoice Numbers, comentariul (de doua ori), Resolution notes. In Test nu scrie nimic; in Real cere confirmare (Config ConfirmaTichet). In Process files mode blocul se sare.
+52	DA	Export facturi V.21	SAP	SAP Easy Access	TASTE_PANA_LA	F3|5		30	Inapoi cu F3 pana la SAP Easy Access (de obicei 3 apasari), ca urmatoarea rulare sa porneasca de acolo. Inlocuieste vechii pasi 58-63
+53	DA	Output VF31	SAP	SAP Easy Access	TASTE	CTRL+/			Caseta de comanda
+54	DA	Output VF31	SAP	SAP Easy Access	TEXT	VF31			
+55	DA	Output VF31	SAP	SAP Easy Access	TASTE	ENTER			
+56	DA	Output VF31	SAP	Output from Billing	TASTE	CTRL+TAB TAB*2 ENTER			Selectie multipla Billing Document
+57	DA	Output VF31	-		CLIPBOARD	{FACTURI}			Facturile fisierului in clipboard; fara facturi robotul se opreste aici
+58	DA	Output VF31	POPUP	Multiple Selection for Billing Document	TASTE	CTRL+TAB TAB*8 ENTER		30	Butonul de incarcare din clipboard
+59	DA	Output VF31	POPUP	Multiple Selection for Billing Document	ASTEAPTA_SCHIMBARE	400|800		30	Asteapta incarcarea din clipboard
+60	DA	Output VF31	POPUP	Multiple Selection for Billing Document	TASTE	F8			Execute (o singura apasare)
+61	DA	Output VF31	SAP	Output from Billing	ASTEAPTA_SCHIMBARE	800|3000		120	Asteapta lista. DE CONFIRMAT: titlul listei
+62	DA	Output VF31	SAP	Output from Billing	TASTE	CTRL+TAB*4 TAB*2 ENTER			DE CONFIRMAT: titlul listei
+63	DA	Output VF31	SAP	Output from Billing	TASTE	CTRL+TAB ENTER			DE CONFIRMAT: titlul listei
+64	DA	Output VF31	SAP	Output from Billing	ASTEAPTA_SCHIMBARE	3000|10000		300	Asteapta pana termina procesarea. DE CONFIRMAT: titlul listei
+65	DA	Output VF31	SAP	SAP Easy Access	TASTE_PANA_LA	F3|5		30	Inapoi cu F3 pana la SAP Easy Access, ca urmatorul fisier sa porneasca de acolo

@@ -1,0 +1,97 @@
+Sablon	Tip	Foaie	Celula	Nume	Valoare exemplu	Sistem	Observatii
+S4	SABLON	Upload_file		S4		S4	livrat cu Robot SAP v3.31: template-ul S4 mass upload (foaia Upload_file, incarcata intreaga in /RB4R/SD_SO_CR); orice varianta a lui merge tot pe S4
+S4	ETICHETA	Upload_file	A1	*Sales Document			
+S4	ETICHETA	Upload_file	B1	Sales Document Type			
+S4	ETICHETA	Upload_file	C1	Reference Document			
+S4	ETICHETA	Upload_file	D1	Sales Organization			
+S4	ETICHETA	Upload_file	E1	Distribution Channel			
+S4	ETICHETA	Upload_file	F1	Division			
+S4	ETICHETA	Upload_file	G1	Sales Office			
+S4	ETICHETA	Upload_file	H1	Sales Group			
+S4	ETICHETA	Upload_file	I1	Soldto Party			
+S4	ETICHETA	Upload_file	J1	Shipto Party			
+S4	ETICHETA	Upload_file	K1	Billto Party			
+S4	ETICHETA	Upload_file	L1	ValidFrom Date			
+S4	ETICHETA	Upload_file	M1	ValidTo Date			
+S4	ETICHETA	Upload_file	N1	Customer Reference Sold to			
+S4	ETICHETA	Upload_file	O1	Customer Ref. Date of Sold To Party			
+S4	ETICHETA	Upload_file	P1	Customer Reference Ship To			
+S4	ETICHETA	Upload_file	Q1	Customer Ref. Date of Ship To Party			
+S4	ETICHETA	Upload_file	R1	Purchase Order Type			
+S4	ETICHETA	Upload_file	S1	Requested Deliv.Date			
+S4	ETICHETA	Upload_file	T1	Pricing Date			
+S4	ETICHETA	Upload_file	U1	Shipping Conditions			
+S4	ETICHETA	Upload_file	V1	Order Reason			
+S4	ETICHETA	Upload_file	W1	Incoterms			
+S4	ETICHETA	Upload_file	X1	Incoterms Location 1			
+S4	ETICHETA	Upload_file	Y1	Incoterms Location 2			
+S4	ETICHETA	Upload_file	Z1	Terms of Payment			
+S4	ETICHETA	Upload_file	AA1	Payment Method			
+S4	ETICHETA	Upload_file	AB1	Cost Center			
+S4	ETICHETA	Upload_file	AC1	Man. Invoice Maint.			
+S4	ETICHETA	Upload_file	AD1	Reference no.			
+S4	ETICHETA	Upload_file	AE1	Document Currency			
+S4	ETICHETA	Upload_file	AF1	Name			
+S4	ETICHETA	Upload_file	AG1	Supplement			
+S4	ETICHETA	Upload_file	AH1	Fixed Value Date			
+S4	ETICHETA	Upload_file	AI1	Alt.Tax Classific.			
+S4	ETICHETA	Upload_file	AJ1	Billing Date			
+S4	ETICHETA	Upload_file	AK1	Billing Block			
+S4	ETICHETA	Upload_file	AL1	Assignment			
+S4	ETICHETA	Upload_file	AM1	Customer Group 1			
+S4	ETICHETA	Upload_file	AN1	Customer Group 2			
+S4	ETICHETA	Upload_file	AO1	Customer Group 3			
+S4	ETICHETA	Upload_file	AP1	Customer Group 4			
+S4	ETICHETA	Upload_file	AQ1	Customer Group 5			
+S4	ETICHETA	Upload_file	AR1	Serv. Rendered Date			
+S4	ETICHETA	Upload_file	AS1	Header Text 1 ID			
+S4	ETICHETA	Upload_file	AT1	Header Text 1			
+S4	ETICHETA	Upload_file	AU1	Header Text 2 ID			
+S4	ETICHETA	Upload_file	AV1	Header Text 2			
+S4	ETICHETA	Upload_file	AW1	Header Text 3 ID			
+S4	ETICHETA	Upload_file	AX1	Header Text 3			
+S4	ETICHETA	Upload_file	AY1	Special Scenario Tax			
+S4	ETICHETA	Upload_file	AZ1	Language Key			
+S4	ETICHETA	Upload_file	BA1	Title(Sold To)			
+S4	ETICHETA	Upload_file	BB1	Name1(Sold To)			
+S4	ETICHETA	Upload_file	BC1	Name2(Sold To)			
+S4	ETICHETA	Upload_file	BD1	Street(Sold To)			
+S4	ETICHETA	Upload_file	BE1	Postal Code(Sold To)			
+S4	ETICHETA	Upload_file	BF1	City(Sold To)			
+S4	ETICHETA	Upload_file	BG1	Country(Sold To)			
+S4	ETICHETA	Upload_file	BH1	Email(Sold To)			
+S4	ETICHETA	Upload_file	BI1	Title(Ship To)			
+S4	ETICHETA	Upload_file	BJ1	Name1(Ship To)			
+S4	ETICHETA	Upload_file	BK1	Name2(Ship To)			
+S4	ETICHETA	Upload_file	BL1	Street(Ship To)			
+S4	ETICHETA	Upload_file	BM1	Postal Code(Ship To)			
+S4	ETICHETA	Upload_file	BN1	City(Ship To)			
+S4	ETICHETA	Upload_file	BO1	Country(Ship To)			
+S4	ETICHETA	Upload_file	BP1	Email(Ship To)			
+S4	ETICHETA	Upload_file	BQ1	Item (SD)			
+S4	ETICHETA	Upload_file	BR1	Material			
+S4	ETICHETA	Upload_file	BS1	Customer Material			
+S4	ETICHETA	Upload_file	BT1	Order Quantity			
+S4	ETICHETA	Upload_file	BU1	Base Unit of Measure			
+S4	ETICHETA	Upload_file	BV1	Item Category			
+S4	ETICHETA	Upload_file	BW1	Plant			
+S4	ETICHETA	Upload_file	BX1	Customer Reference			
+S4	ETICHETA	Upload_file	BY1	Fixed Value Date			
+S4	ETICHETA	Upload_file	BZ1	Delivery Date			
+S4	ETICHETA	Upload_file	CA1	Currency			
+S4	ETICHETA	Upload_file	CB1	Condition Type			
+S4	ETICHETA	Upload_file	CC1	Condition rate			
+S4	ETICHETA	Upload_file	CD1	Reference Item			
+S4	ETICHETA	Upload_file	CE1	Item Description			
+S4	ETICHETA	Upload_file	CF1	Terms of Payment			
+S4	ETICHETA	Upload_file	CG1	Order			
+S4	ETICHETA	Upload_file	CH1	Serv. Rendered Date			
+S4	ETICHETA	Upload_file	CI1	Profit Center			
+S4	ETICHETA	Upload_file	CJ1	WBS Element			
+S4	ETICHETA	Upload_file	CK1	Item Text 1 ID			
+S4	ETICHETA	Upload_file	CL1	Item Text 1			
+S4	ETICHETA	Upload_file	CM1	Item Text 2 ID			
+S4	ETICHETA	Upload_file	CN1	Item Text 2			
+S4	ETICHETA	Upload_file	CO1	Item Text 3 ID			
+S4	ETICHETA	Upload_file	CP1	Item Text 3			
+S4	ETICHETA	Upload_file	CQ1	Special Scenario Tax			

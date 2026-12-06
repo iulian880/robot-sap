@@ -1,0 +1,3 @@
+Nr	Activ	Bloc	Fereastra	Titlu contine	Actiune	Valoare	Creeaza	Timeout sec	Observatii
+1	DA	Tichet	-		TICHET_DESCHIDE				Ia tichetul potrivit selectiei din Panou (Primul Open, coada Open sau Ales), il deschide in Edge si descarca formularul din Primary Attachment in Downloads prin API-ul ServiceNow.
+2	DA	Tichet	-		ASTEAPTA_FISIER			60	Asteapta formularul descarcat in Downloads si il ia ca fisier de intrare (reimprospatare): il recunoaste si verifica valorile inainte de SAP. Apoi robotul deschide/aduce SAP (PPT) pentru pasul urmator.
