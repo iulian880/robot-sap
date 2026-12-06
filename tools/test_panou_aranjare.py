@@ -1,5 +1,5 @@
 """Testul pentru PanouAranjare.bas: treptele Panoului "Pupitru" (L / M / S / SL / XS) si dreptunghiul fiecarei forme,
-pe marimile ferestrelor din spec (docs/superpowers/specs/2026-11-19-panou-pupitru-design.md, sectiunea 6.1) si pe
+pe marimile ferestrelor din spec (docs/specs/2026-11-19-panou-pupitru-design.md, sectiunea 6.1) si pe
 ferestre extreme, plus functiile mici (etichete, versiune, blocuri, umplere, rezumat, scurtare). Ruleaza in LibreOffice.
     python3 tools/test_panou_aranjare.py
 """

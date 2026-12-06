@@ -1,5 +1,5 @@
 #!/bin/bash
-# Verificarea completa dupa orice schimbare VBA (vezi CLAUDE.md, "La o schimbare de cod"):
+# Verificarea completa dupa orice schimbare VBA:
 # backup al iesirii build-ului, lint + build (varianta cu licenta), compilare, toate testele.
 # Se opreste la prima eroare. Mac sau Linux; Excel/SAP pe Windows raman verificarea utilizatorului.
 set -euo pipefail

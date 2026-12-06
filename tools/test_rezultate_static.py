@@ -1,7 +1,7 @@
 """Verificari statice pentru foaia Rezultate cu vederile Rezumat / Jurnal (v3.43; doar Python, fara LibreOffice):
 fiecare vedere incape pe jumatate de ecran, coloanele de date ale jurnalului raman, filtrul nu ascunde rezumatul,
 jurnalul ramane pe un rand, copierea cere randul rezumatului, build-ul citeste latimile din Foi.bas.
-Spec: docs/superpowers/specs/2026-11-20-rezultate-comutator-design.md
+Spec: docs/specs/2026-11-20-rezultate-comutator-design.md
     python3 tools/test_rezultate_static.py
 """
 import os, re, sys

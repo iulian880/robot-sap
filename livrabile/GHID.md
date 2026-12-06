@@ -1954,7 +1954,7 @@ Versiunea 3.58 tratează automat monedele străine / **`Amount in LC`** în F-22
 **Verificări v3.56.** Buildul, lintul VBA și cinci suite locale au trecut, inclusiv probele cu tabel invalid, tabel fără pagini și reluarea unirii. Verificarea de compilare în LibreOffice s-a oprit înainte de execuție. Fluxul complet pentru această versiune rămâne de confirmat pe Windows, cu Excel, Outlook și ServiceNow.
 
 **De la tine pentru Panou:** lista „De verificat la tine” din secțiunea Panoului și, când poți, proba Măsoară fereastra pe monitorul 2K (½ și ¼). Dacă pragurile sau aspectul trebuie ajustate, urmează o versiune nouă.
-Designul: `docs/superpowers/specs/2026-11-19-panou-pupitru-design.md`.
+Designul: `docs/specs/2026-11-19-panou-pupitru-design.md`.
 
 **Verificat de tine în SAP cap-coadă:**
 - **EP1 Spares** (v3.50–v3.52, 21.11.2026): două tichete reale cap-coadă (formular cu 20 de produse și PO / General Text scrise pe lângă câmpuri; formular standard): F-22, ZINV, F.61, PDF-ul din Outlook, binder-ul final, tichetul închis cu PDF-urile, copia pe share. Rămân de confirmat pasul 30 (credit limit) și pasul 49 (rândurile textului în PDF-ul facturii); credit note F-27 nu e încă învățat.

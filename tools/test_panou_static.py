@@ -1,5 +1,5 @@
 """Verificari statice pentru Panoul "Pupitru" (doar Python, fara LibreOffice): culorile din Tema.bas fata de spec
-(docs/superpowers/specs/2026-11-19-panou-pupitru-design.md, sectiunea 6.3), regulile pentru codul care ruleaza in
+(docs/specs/2026-11-19-panou-pupitru-design.md, sectiunea 6.3), regulile pentru codul care ruleaza in
 timpul unei rulari (fara focus, fara rearanjare) si modulele noi doar ASCII.
     python3 tools/test_panou_static.py
 """
@@ -542,7 +542,7 @@ def fara_cai_de_retea_in_proiect():
     fisiere = [os.path.join(VBA, f) for f in os.listdir(VBA) if f.endswith(('.bas', '.cls'))]
     for d in ('pasi_livrate', 'sabloane_livrate'):
         fisiere += [os.path.join(AICI, d, f) for f in os.listdir(os.path.join(AICI, d))]
-    fisiere += [os.path.join(radacina, 'livrabile', 'GHID.md'), os.path.join(radacina, 'CLAUDE.md'),
+    fisiere += [os.path.join(radacina, 'livrabile', 'GHID.md'),
                 os.path.join(AICI, 'README.md'), os.path.join(AICI, 'EditorPasi.tmpl')]
     rele = []
     for f in fisiere:

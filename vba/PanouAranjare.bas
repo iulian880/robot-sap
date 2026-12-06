@@ -21,7 +21,7 @@ Option Explicit
 '  (puncte, zoom 100%) si starea Panoului; intoarce treapta (XS / S / SL /
 '  M / L) si dreptunghiul fiecarei forme: "nume|x|y|w|h|pt10" pe randuri,
 '  geometria in puncte intregi, marimea textului in zecimi de punct.
-'  Regulile: docs/superpowers/specs/2026-11-19-panou-pupitru-design.md,
+'  Regulile: docs/specs/2026-11-19-panou-pupitru-design.md,
 '  sectiunile 6.1-6.3. Pupitru.bas deseneaza formele dupa rezultat.
 ' =====================================================================
 
